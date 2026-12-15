@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suchen und Finden im Netz</title>
+<meta name="claude:search" content="Interaktive Lerneinheit für die 9. Klasse Wirtschaftsinformatik zum Recherchieren im Internet. Sie prüft das Schulbuchwissen zu Suchmaschinentypen und Ranking auf Aktualität, vergleicht Suchmaschinen mit KI-Suche und bietet einen Suchanfragen-Baukasten. Zwölf Rechercheaufgaben mit Protokoll, gestuften Hilfen und Lehrerlösung sowie eine Anleitung zum Google-Filter „Web“, eine anklickbare Grafik der vier Ranking-Bereiche und eine Erklärung von E-E-A-T. Dunkelblaues Design mit hellblauen und pinken Akzenten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--panel:#0f3157;--panel2:#143a66;--line:#24507f;--ink:#f3f8fc;--mute:#a9c3da;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#7be0a6;--warn:#ffd27a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em}h2{font-size:clamp(30px,5vw,46px);font-weight:300}h3{font-size:21px;font-weight:700}
+a{color:var(--sky)}p{max-width:70ch}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:64px 0;border-top:1px solid var(--line)}
+.lead{font-size:19px;color:var(--mute)}.kicker{color:var(--pink);font-weight:700;margin-bottom:6px}
+button,input,select,textarea{font:inherit;font-size:16px}button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;background:#071b31;padding:1px 6px;border-radius:5px;color:var(--sky)}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.nav{position:relative;z-index:5;background:#071b31;border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:4px;padding:8px 12px;max-width:1240px;margin:0 auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+.nav a:hover{background:var(--panel2)}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+</style>
+<nav class="nav" aria-label="Abschnitte"><div class="scroll">
+<a href="#lehrplan">Lehrplan</a><a href="#faktencheck">Buch im Faktencheck</a><a href="#ranking">Ranking heute</a><a href="#eeat">E-E-A-T</a><a href="#ki">Suchmaschine oder KI?</a><a href="#werkzeug">Werkzeugkasten</a><a href="#webfilter">Filter „Web“</a><a href="#zeitraum">Zeitraum</a><a href="#protokoll">Protokoll</a><a href="#baukasten">Suchanfragen-Baukasten</a><a href="#pruefen">Quellen prüfen</a><a href="#aufgaben">12 Aufgaben</a><a href="#quellen">Quellen</a>
+</div></nav>
+
+<style>
+.hero{padding:48px 0 56px;border:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,7vw,68px);font-weight:300;letter-spacing:-.5px}
+.hero h1 b{font-weight:700;color:var(--sky)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--mute)}
+.serp{background:#fff;color:#1d2733;border-radius:16px;padding:18px;box-shadow:0 20px 60px #0008;position:relative}
+.sbar{display:flex;align-items:center;gap:10px;border:1px solid #cfd8e3;border-radius:999px;padding:10px 16px;font-size:16px}
+.sbar .q{flex:1;overflow-wrap:anywhere}.op{color:#c2185b;font-weight:700}
+.tabs{display:flex;gap:14px;font-size:14px;color:#5a6877;margin:12px 4px;flex-wrap:wrap}.tabs .on{color:#1a56c4;border-bottom:2px solid #1a56c4}
+.row{border-radius:10px;padding:10px 12px;margin-top:10px;position:relative}
+.ad{background:#f6f8fb}.ai{background:linear-gradient(120deg,#eef4ff,#fdeef4)}
+.row small{color:#5a6877}.row .t{color:#1a0dab;font-weight:600}
+.tag{position:absolute;right:-8px;top:-10px;background:var(--pink);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px}
+.tag.s{background:#0a2540;color:var(--sky)}
+</style>
+<header class="hero wrap">
+<div class="hgrid">
+<div>
+<div class="kicker">Wirtschaftsinformatik · Jahrgangsstufe 9 · LB 2.1</div>
+<h1>Suchen ist leicht. <b>Finden</b> ist eine Kunst.</h1>
+<p class="lead">Die Suchmaschine schreibt heute oft selbst eine Antwort, Werbung steht ganz oben und KI-Chatbots klingen immer überzeugt. Hier lernst du, wie Suche 2026 funktioniert und wie du schneller an Informationen kommst, denen du trauen kannst.</p>
+<div class="meta"><span class="chip">ca. 3–4 Unterrichtsstunden</span><span class="chip">12 Rechercheaufgaben ⭐–⭐⭐⭐</span><span class="chip">Stand: Dezember 2026</span></div>
+</div>
+<div class="serp" aria-label="Beispiel einer Ergebnisseite mit Beschriftungen">
+<div class="sbar"><span aria-hidden="true">🔍</span><span class="q">"Notebook" Test <span class="op">site:</span>test.de <span class="op">after:</span>2026-01-01</span></div>
+<div class="tabs"><span>Alle</span><span>KI-Modus</span><span>Bilder</span><span>News</span><span class="on">Web</span><span>Mehr</span></div>
+<div class="row ad"><span class="tag">Gesponsert = Werbung</span><small>Anzeige · shop-beispiel.de</small><div class="t">Notebooks bis 700 € – jetzt im Angebot</div></div>
+<div class="row ai"><span class="tag s">KI-Übersicht: prüfen!</span><small>Übersicht mit KI</small><div>Für Schülerinnen und Schüler eignen sich Geräte mit langer Akkulaufzeit, mindestens 16 GB RAM …</div></div>
+<div class="row"><small>test.de › notebooks</small><div class="t">Notebooks im Test – Stiftung Warentest</div><small>Unabhängiger Test mit Prüfmethode und Datum</small><span class="tag" style="background:var(--ok);color:#0a2540">Ergebnis zum Prüfen</span></div>
+</div>
+</div>
+<p style="font-size:13px;color:var(--mute);margin-top:12px">Ergebnisseite nachgestellt, Inhalte sind Beispiele.</p>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card ul{padding-left:20px;margin:0}.card li{margin:4px 0}
+</style>
+<section id="lehrplan"><div class="wrap">
+<div class="kicker">Teil A · Lehrplan</div>
+<h2>Was du am Ende können sollst</h2>
+<div class="two">
+<div class="card"><h3>Kompetenzerwartung (LehrplanPLUS)</h3>
+<p><b>WIn9 LB 2.1, 1. Kompetenzerwartung:</b> Du recherchierst im Internet systematisch nach Informationen als Entscheidungsgrundlage für eine private Anschaffung (z. B. Hardware), wendest Techniken zur Filterung und Aufbereitung an und erkennst die Bedeutung aktueller, strukturiert aufbereiteter Informationen.</p>
+<p style="color:var(--mute)">Inhalte: interne und externe Informationsquellen · Arbeit mit Suchmaschinen · aussortieren, strukturieren, bewerten</p></div>
+<div class="card"><h3>Deine Lernziele</h3>
+<ul>
+<li><b>Unterscheide</b> Index-, Katalog- und Metasuchmaschinen sowie KI-Antwortmaschinen.</li>
+<li><b>Erkläre</b>, welche Faktoren das Ranking von Suchergebnissen heute beeinflussen.</li>
+<li><b>Wende</b> Suchoperatoren und Filter gezielt an und vergleiche die Trefferqualität.</li>
+<li><b>Beurteile</b> Quellen und KI-Antworten nach Aktualität, Urheber und Interessen.</li>
+</ul></div>
+</div>
+</div></section>
+
+<style>
+.badge{display:inline-block;border-radius:8px;padding:2px 9px;font-size:14px;font-weight:700;white-space:nowrap}
+.b-ok{background:#1f5a40;color:var(--ok)}.b-w{background:#5a4718;color:var(--warn)}.b-x{background:#5b1a2e;color:#ff9db7}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600;font-size:15px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 18px;font-size:15px;color:var(--mute)}
+</style>
+<section id="faktencheck"><div class="wrap">
+<div class="kicker">Teil A · Das Schulbuch auf dem Prüfstand</div>
+<h2>Stimmt das noch? Buch (2019) gegen Stand 2026</h2>
+<p class="lead">Das Buchkapitel 2.1.2 stammt aus der Zeit vor ChatGPT. Vieles gilt weiter, manches hat sich überholt und ein ganz neuer Suchmaschinentyp ist dazugekommen.</p>
+<div class="legend"><span><span class="badge b-ok">gilt</span> weiterhin richtig</span><span><span class="badge b-w">teilweise</span> ergänzen</span><span><span class="badge b-x">veraltet</span> korrigieren</span></div>
+<div class="card" style="padding:8px 14px">
+<table class="stack">
+<thead><tr><th>Aussage im Buch</th><th>Stand Dezember 2026</th><th>Urteil</th></tr></thead>
+<tbody id="fc"></tbody>
+</table></div>
+</div></section>
+
+<style>
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:24px}
+.type{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;text-align:left;min-height:0}
+.type[aria-pressed=true]{border-color:var(--sky);background:var(--panel2)}
+.type b{display:block;font-size:19px;margin-bottom:4px}.type .new{color:var(--pink);font-size:13px;font-weight:700}
+#typeInfo{margin-top:16px;min-height:120px}
+</style>
+<section id="typen"><div class="wrap">
+<div class="kicker">Teil A · Vier Typen statt drei</div>
+<h2>Die Suchmaschinen-Familie 2026</h2>
+<p>Tippe auf einen Typ: Wie arbeitet er, wer gehört dazu, wofür taugt er?</p>
+<div class="types" id="types"></div>
+<div class="card" id="typeInfo" aria-live="polite"></div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}
+@media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;min-height:120px}
+.step .n{color:var(--pink);font-weight:700;font-size:14px}.step b{display:block;font-size:19px}
+.step[aria-pressed=true]{border-color:var(--sky);background:var(--panel2)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:28px}
+.fac{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.fac .badge{flex:none;margin-top:3px}
+</style>
+<section id="ranking"><div class="wrap">
+<div class="kicker">Teil A · Quelle M3 aktualisiert</div>
+<h2>Vom Crawler bis zur Trefferliste</h2>
+<p>Klicke dich durch die vier Stationen einer Suchanfrage.</p>
+<div class="flow" id="flow"></div>
+<div class="card" id="flowInfo" aria-live="polite"></div>
+<h3 style="margin-top:36px">Welche Faktoren bestimmen heute das Ranking?</h3>
+<p>Die vier Bereiche aus M3 gelten noch, werden aber anders gewichtet. Dazu kommen Faktoren, die 2019 kaum eine Rolle spielten. Google spricht selbst von vielen Ranking-Systemen, die zusammenwirken; die genaue Gewichtung bleibt Betriebsgeheimnis.</p>
+<style>
+.rk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:24px}
+@media(max-width:860px){.rk{grid-template-columns:minmax(0,1fr)}}
+.quad{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;width:100%;margin:0 auto}
+.qd{aspect-ratio:1/1;border-radius:18px;border:2px solid transparent;color:#0a2540;text-align:left;padding:14px;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.qd svg{width:42px;height:42px}.qd b{font-size:18px;line-height:1.15}.qd .tr{font-size:13px;font-weight:700}
+.qd:nth-child(2),.qd:nth-child(4){align-items:flex-end;text-align:right}.qd:nth-child(3),.qd:nth-child(4){justify-content:space-between;flex-direction:column-reverse}
+.qd[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 4px var(--pink)}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;aspect-ratio:1/1;border-radius:50%;background:var(--bg);border:3px solid var(--sky);display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.2;padding:8px;pointer-events:none}
+.hub b{display:block;font-size:16px;color:var(--sky)}
+.ring{max-width:520px;margin:12px auto 0;border:2px dashed var(--line);border-radius:14px;padding:10px 14px;font-size:14px;color:var(--mute);text-align:center}
+.dt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0}
+@media(max-width:500px){.dt{grid-template-columns:minmax(0,1fr)}}
+.dt div{background:#071b31;border-radius:12px;padding:12px}.dt small{color:var(--mute);display:block;font-weight:700}
+.merk{border-left:4px solid var(--pink);padding-left:12px;margin:12px 0 0}
+</style>
+<h3 style="margin-top:30px">Die vier Bereiche aus M3 – alle gelten noch</h3>
+<p>Keywords im Text, Verlinkungen, Aktualität und Lokalität bestimmen das Ranking weiterhin. Was sich geändert hat, ist <i>wie</i> sie wirken. Tippe auf ein Feld.</p>
+<div class="rk">
+<div>
+<div class="quad" id="quad"></div>
+<div class="ring">Um die vier Bereiche herum wirken weitere Signale: Nutzerverhalten (schon in M3) · Qualität &amp; Vertrauen (E-E-A-T) · Personalisierung · Technik der Seite</div>
+</div>
+<div class="card" id="qinfo" aria-live="polite"></div>
+</div>
+<div class="cols">
+<div><h3 style="color:var(--sky)">Aus M3: was sich verändert hat</h3><div id="facOld"></div></div>
+<div><h3 style="color:var(--pink)">Neu dazugekommen</h3><div id="facNew"></div></div>
+</div>
+</div></section>
+
+<style>
+.eeat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(max-width:860px){.eeat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ee{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ee .L{font-size:56px;font-weight:300;line-height:1;color:var(--sky)}
+.ee.t{grid-column:1/-1;background:var(--sky);color:#0a2540;border:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.ee.t .L{color:#0a2540}
+.ee h3{margin:6px 0 2px}.ee .en{font-size:14px;color:var(--mute)}.ee.t .en{color:#0a2540}
+.ee p{font-size:15px;margin:8px 0 0}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:20px}
+</style>
+<section id="eeat"><div class="wrap">
+<div class="kicker">Teil A · Neu seit M3</div>
+<h2>E-E-A-T: Woran Google gute Quellen erkennen will</h2>
+<p class="lead">E-E-A-T ist eine Abkürzung aus Googles Richtlinien für menschliche Prüfer. Sie beschreibt vier Merkmale guter Inhalte. Das Beste daran: Dieselben vier Fragen kannst du selbst an jede Quelle stellen.</p>
+<div class="eeat">
+<div class="ee t"><div class="L">T</div><div><h3>Trustworthiness – Vertrauenswürdigkeit</h3><div class="en">Das wichtigste Merkmal: Die drei anderen zahlen darauf ein.</div><p>Ist die Seite ehrlich, genau und sicher? Klares Impressum, Kontakt, Quellenangaben, Werbung erkennbar gekennzeichnet, https-Verbindung, keine falschen Versprechen.</p></div></div>
+<div class="ee"><div class="L">E</div><h3>Experience</h3><div class="en">Erfahrung aus erster Hand</div><p>Hat die Person das Produkt wirklich benutzt, den Ort besucht, die Situation erlebt? Eigene Fotos, Messwerte, Langzeiteindrücke.</p></div>
+<div class="ee"><div class="L">E</div><h3>Expertise</h3><div class="en">Fachwissen</div><p>Hat die Person das nötige Wissen? Ausbildung, Beruf, fachlich richtige Begriffe, nachvollziehbare Erklärungen.</p></div>
+<div class="ee"><div class="L">A</div><h3>Authoritativeness</h3><div class="en">Autorität, Ansehen</div><p>Gilt die Seite oder Person als anerkannte Adresse für das Thema? Wird sie von anderen seriösen Quellen zitiert und verlinkt?</p></div>
+<div class="ee"><div class="L">?</div><h3>Und für dich?</h3><div class="en">Die Prüffrage</div><p>Wer hat das geschrieben – und warum sollte ich gerade dieser Person bei diesem Thema glauben?</p></div>
+</div>
+<div class="cmp">
+<div class="card"><h3>Wichtig zu wissen</h3><ul>
+<li>E-E-A-T ist <b>kein einzelner Rankingfaktor</b>, den man messen kann. Google sucht nach vielen Signalen, die zu einer guten E-E-A-T-Bewertung passen.</li>
+<li>Die Prüferinnen und Prüfer („Quality Rater“) verändern das Ranking nicht direkt. Ihre Bewertungen helfen Google, die Ranking-Systeme zu verbessern.</li>
+<li>Besonders streng gilt das bei Themen, die Gesundheit, Geld, Sicherheit oder Recht betreffen („Your Money or Your Life“, kurz YMYL).</li></ul></div>
+<div class="card"><h3>Beispiel: Welche Quelle zum Notebook-Akku?</h3><ul>
+<li><b>Fachmagazin mit Labortest:</b> Expertise ✓, Authority ✓, Experience ✓ (gemessen), Trust ✓ → grün</li>
+<li><b>Forumsbeitrag einer Nutzerin nach 2 Jahren:</b> Experience ✓, sonst unklar → gelb, gut als Ergänzung</li>
+<li><b>„Testsieger“-Seite ohne Impressum, nur Kauf-Links:</b> keine Erfahrung, kein Fachwissen erkennbar, Trust ✗ → rot</li>
+<li><b>KI-Antwort ohne Quellen:</b> keine eigene Erfahrung, Herkunft unklar → gelb bis rot</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.bars{margin-top:22px}.bar{margin:14px 0}.bar .lab{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.track{height:14px;background:#071b31;border-radius:7px;margin-top:5px;overflow:hidden}.fill{height:100%;border-radius:7px;background:var(--sky)}
+.fill.p{background:var(--pink)}.big{font-size:clamp(40px,6vw,60px);font-weight:300;line-height:1;color:var(--sky)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:24px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat p{margin:.4em 0 0;font-size:15px;color:var(--mute)}
+.qbtns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.qbtns button[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:700}
+#adv{min-height:140px}
+.exs{margin-top:16px}.exs h4{margin:18px 0 6px;font-size:17px}
+.exs td code{font-size:15px}.exs td:first-child{font-weight:600}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+@media(max-width:700px){.steps3{grid-template-columns:minmax(0,1fr)}}
+.steps3 div{background:#071b31;border-radius:12px;padding:12px;font-size:15px}.steps3 b{color:var(--pink)}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+</style>
+<section id="ki"><div class="wrap">
+<div class="kicker">Teil B · Die große Frage</div>
+<h2>Suchmaschine oder KI – reicht bald der Chatbot?</h2>
+<p class="lead">Kurze Antwort: Nein, aber die Arbeitsteilung ändert sich. KI ist ein guter Startpunkt und Erklärer, die Suchmaschine bleibt das Werkzeug zum Nachprüfen, für Aktuelles und für Originalquellen.</p>
+<div class="stats" id="stats"></div>
+<div class="vs">
+<div class="card"><h3 style="color:var(--sky)">Wo KI-Suche stark ist</h3><ul>
+<li>Komplexe Fragen in normaler Sprache („Was muss ich beim Notebookkauf für die Schule beachten?“)</li>
+<li>Erstes Überblickswissen, Fachbegriffe erklären, Suchbegriffe finden</li>
+<li>Mehrere Quellen zusammenfassen und vergleichen, Produkte und Preise vorsortieren</li>
+<li>Nachfragen im Gespräch, ohne jedes Mal neu zu suchen</li></ul></div>
+<div class="card"><h3 style="color:var(--pink)">Wo die Suchmaschine gewinnt</h3><ul>
+<li>Aktuelle Zahlen, Nachrichten, Öffnungszeiten – und die <i>Bestätigung</i> eines Preises beim Händler</li>
+<li>Originalquellen (Gesetz, Studie, Herstellerseite) direkt finden</li>
+<li>Lokales und Nischenwissen, das kaum im Netz steht</li>
+<li>Prüfen, ob eine Behauptung stimmt: mehrere unabhängige Quellen</li>
+<li>Du siehst, <i>wer</i> etwas schreibt, und kannst selbst urteilen</li></ul></div>
+</div>
+<h3 style="margin-top:36px">Entscheidungshelfer: Womit fange ich an?</h3>
+<p>Wähle, was du suchst:</p>
+<div class="qbtns" id="qbtns"></div>
+<div class="card" id="adv" aria-live="polite"></div>
+</div></section>
+
+<style>
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:20px}
+.opc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;min-height:130px;display:block;width:100%}
+.opc code{font-size:18px}.opc .ans{display:none;margin-top:10px;font-size:15px}.opc[aria-expanded=true] .ans{display:block}
+.opc .hint{color:var(--mute);font-size:14px;display:block;margin-top:8px}.opc[aria-expanded=true] .hint{display:none}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:22px}
+.tip{background:var(--panel);border-left:4px solid var(--sky);border-radius:12px;padding:16px 18px}
+.tip b{display:block;font-size:18px;margin-bottom:4px}.tip p{margin:0;font-size:16px}
+</style>
+<section id="werkzeug"><div class="wrap">
+<div class="kicker">Teil C · Praxis</div>
+<h2>Werkzeugkasten: Operatoren, die 2026 noch funktionieren</h2>
+<p>Viele Listen im Netz sind veraltet. Rate zuerst: Funktioniert der Operator noch? Dann aufdecken.</p>
+<div class="ops" id="ops"></div>
+<h3 style="margin-top:44px">12 Tricks, die Profis wirklich nutzen</h3>
+<div class="tips" id="tips"></div>
+</div></section>
+
+<style>
+.wf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
+@media(max-width:860px){.wf{grid-template-columns:minmax(0,1fr)}}
+.demo{background:#fff;color:#1d2733;border-radius:16px;padding:16px}
+.demo .tabs button{min-height:36px;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:#5a6877;padding:4px 2px}
+.demo .tabs button[aria-pressed=true]{color:#1a56c4;border-color:#1a56c4;font-weight:700}
+.demo .box{border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}
+.demo .lnk{color:#1a0dab;font-weight:600}
+.cnt{margin-top:10px;font-size:14px;color:#5a6877}
+.hw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}
+.hw ol{padding-left:20px;margin:6px 0 0}.hw li{margin:5px 0}
+.pro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+</style>
+<section id="webfilter"><div class="wrap">
+<div class="kicker">Teil C · Profi-Trick im Detail</div>
+<h2>Der Filter „Web“: nur Links, sonst nichts</h2>
+<p class="lead">Seit 2024 kann Google statt einer bunten Ergebnisseite eine schlichte Liste mit Webseiten zeigen – so wie früher. Die KI-Übersicht, Infokästen, Karten, Video-Vorschauen und „Andere fragten auch“ fallen weg. Anzeigen können oben trotzdem noch auftauchen.</p>
+<div class="wf">
+<div>
+<p><b>Probier den Unterschied aus:</b> Schalte zwischen „Alle“ und „Web“ um.</p>
+<div class="demo" aria-label="Vorschau einer Ergebnisseite">
+<div class="sbar"><span aria-hidden="true">🔍</span><span class="q">Akkulaufzeit Notebook verlängern</span></div>
+<div class="tabs" id="wtabs"><button data-v="all" aria-pressed="true">Alle</button><button data-v="web" aria-pressed="false">Web</button><button disabled>Bilder</button><button disabled>Mehr</button></div>
+<div id="wres" aria-live="polite"></div>
+</div>
+<p style="font-size:13px;color:var(--mute)">Nachgestellte Ergebnisseite, Inhalte sind Beispiele.</p>
+</div>
+<div class="card">
+<h3>Wann der Web-Filter hilft – und wann nicht</h3>
+<p><b style="color:var(--ok)">Nutze ihn, wenn du …</b></p>
+<ul><li>selbst Quellen auswählen und prüfen willst (Recherche, Referat, Kaufberatung),</li><li>nicht von einer KI-Antwort beeinflusst werden möchtest, bevor du selbst gelesen hast,</li><li>mit Operatoren wie site: oder filetype: eine saubere Trefferliste brauchst,</li><li>schnell sehen willst, <i>wer</i> zu einem Thema schreibt.</li></ul>
+<p><b style="color:var(--pink)">Lass ihn weg, wenn du …</b></p>
+<ul style="margin-bottom:0"><li>Orte, Öffnungszeiten oder Wege suchst (Karten fehlen),</li><li>Bilder, Videos oder Nachrichten suchst – dafür gibt es eigene Reiter,</li><li>nur eine schnelle Umrechnung oder das Wetter brauchst.</li></ul>
+</div>
+</div>
+<h3 style="margin-top:36px">So aktivierst du den Filter</h3>
+<div class="hw">
+<div class="card"><h3 style="color:var(--sky)">Einmalig am PC</h3><ol><li>Bei Google ganz normal suchen.</li><li>Unter dem Suchfeld stehen Reiter: Alle, Bilder, News …</li><li>Auf <b>„Web“</b> klicken. Fehlt der Reiter, zuerst auf <b>„Mehr“</b> klicken.</li></ol><p style="margin:8px 0 0;font-size:15px;color:var(--mute)">Gilt nur für diese eine Suche.</p></div>
+<div class="card"><h3 style="color:var(--sky)">Am Smartphone</h3><ol><li>Suche im Browser oder in der Google-App starten.</li><li>Die Reiterleiste unter dem Suchfeld nach links wischen.</li><li>„Web“ antippen (manchmal unter „Mehr“ oder dem Menü mit drei Punkten).</li></ol><p style="margin:8px 0 0;font-size:15px;color:var(--mute)">Die Reihenfolge der Reiter ändert Google je nach Suchwort.</p></div>
+<div class="card"><h3 style="color:var(--sky)">Per Adresszeile</h3><ol><li>Nach der Suche in die Adresszeile des Browsers klicken.</li><li>Ganz ans Ende <code>&amp;udm=14</code> anhängen.</li><li>Enter drücken – fertig.</li></ol><p style="margin:8px 0 0;font-size:15px;color:var(--mute)">udm=14 ist genau der Code des Reiters „Web“.</p></div>
+</div>
+<h3 style="margin-top:36px">Für Profis: dauerhaft als Standard einrichten</h3>
+<p>Am eigenen Gerät kannst du im Browser eine zusätzliche „Suchmaschine“ anlegen, die immer mit dem Web-Filter sucht. An Schulrechnern bitte nur, wenn es erlaubt ist.</p>
+<div class="pro">
+<div class="card"><h3>Chrome / Edge</h3><ol style="padding-left:20px;margin:6px 0 0"><li>Einstellungen → Suchmaschine → <b>Suchmaschinen und Websitesuche verwalten</b> (Edge: Datenschutz, Suche und Dienste → Adressleiste und Suche).</li><li>Bei „Websitesuche“ auf <b>Hinzufügen</b>.</li><li>Name: <code>Google Web</code>, Kürzel: <code>@web</code>, URL: <code>https://www.google.com/search?q=%s&amp;udm=14</code></li><li>Optional über das Drei-Punkte-Menü <b>„Als Standard festlegen“</b>.</li></ol></div>
+<div class="card"><h3>Ohne Standard: das Kürzel</h3><p style="margin:0">Tippe in die Adresszeile <code>@web</code>, dann Leertaste und deinen Suchbegriff. So entscheidest du bei jeder Suche selbst, ob du die normale oder die schlichte Ansicht willst.</p><p style="margin:10px 0 0;font-size:15px;color:var(--mute)">Den Tipp, einfach <code>-ai</code> an die Suche anzuhängen, liest man oft – er funktioniert aber nicht zuverlässig und verfälscht die Suche. Der Web-Filter ist der saubere Weg.</p></div>
+</div>
+<div class="card" style="margin-top:20px;border-color:var(--pink)"><h3>Mini-Übung (5 Minuten)</h3><ol style="padding-left:20px;margin:6px 0 0"><li>Suche <code>Akkulaufzeit Notebook verlängern</code> einmal unter „Alle“ und einmal unter „Web“.</li><li>Zähle jeweils: Wie viele <b>echte Webseiten-Links</b> siehst du, ohne zu scrollen?</li><li>Welche drei Quellen würdest du in der Web-Ansicht zuerst öffnen – und warum (Ampel)?</li></ol></div>
+</div></section>
+
+<style>
+.tl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.tl span{background:#071b31;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:15px}
+.tl span.on{background:var(--sky);color:#0a2540;font-weight:700;border-color:var(--sky)}
+</style>
+<section id="zeitraum"><div class="wrap">
+<div class="kicker">Teil C · Profi-Trick im Detail</div>
+<h2>Zeitraum festlegen: nur, was aktuell ist</h2>
+<p class="lead">Suchmaschinen mischen neue und alte Seiten. Für eine Kaufentscheidung 2026 hilft ein Test von 2022 kaum: Das Modell gibt es nicht mehr, Preise und Technik haben sich geändert. Mit einem Zeitfilter siehst du nur Seiten aus dem Zeitraum, den du festlegst.</p>
+<div class="hw">
+<div class="card"><h3 style="color:var(--sky)">Weg 1: Klicken (Google am PC)</h3><ol><li>Ganz normal suchen.</li><li>Unter dem Suchfeld auf <b>„Tools“</b> klicken (fehlt es, zuerst auf „Mehr“).</li><li>Es erscheint eine Leiste. Auf <b>„Beliebige Zeit“</b> klicken.</li><li>Zeitraum wählen – oder <b>„Benutzerdefinierter Zeitraum …“</b> und Von/Bis eintragen.</li></ol>
+<div class="tl" aria-hidden="true"><span>Beliebige Zeit</span><span>Letzte Stunde</span><span>Letzte 24 Stunden</span><span>Letzte Woche</span><span>Letzter Monat</span><span class="on">Letztes Jahr</span><span>Benutzerdefiniert …</span></div></div>
+<div class="card"><h3 style="color:var(--sky)">Weg 2: Tippen (Operatoren)</h3><ol><li><code>after:2026-01-01</code> – nur Seiten ab diesem Datum</li><li><code>before:2022-11-30</code> – nur Seiten vor diesem Datum</li><li>Beides kombiniert ergibt einen Zeitraum: <code>after:2025-01-01 before:2025-12-31</code></li></ol><p style="margin:8px 0 0;font-size:15px;color:var(--mute)">Datum immer im Format Jahr-Monat-Tag, ohne Leerzeichen nach dem Doppelpunkt. Funktioniert zuverlässig bei Google; der Baukasten unten setzt es für dich ein.</p></div>
+<div class="card"><h3 style="color:var(--sky)">Smartphone &amp; andere Suchmaschinen</h3><p style="margin:0">Am Handy liegt „Tools“ in der Reiterleiste unter dem Suchfeld – nach links wischen oder unter „Mehr“. Bing, Ecosia und DuckDuckGo haben unter der Suchleiste ein ähnliches Auswahlmenü für Zeit bzw. Datum. Die Operatoren <code>after:</code>/<code>before:</code> verstehen dort aber nicht alle.</p></div>
+</div>
+<h3 style="margin-top:32px">Welcher Zeitraum passt zu welcher Frage?</h3>
+<div class="card" style="padding:8px 14px"><table class="stack"><thead><tr><th>Du suchst …</th><th>Zeitraum</th><th>Beispiel-Anfrage</th></tr></thead><tbody>
+<tr><td>Nachrichten von heute (Unwetter, Störung, Spielergebnis)</td><td>Letzte 24 Stunden oder Letzte Woche</td><td><code>Hochwasser Salzach</code> + Tools → Letzte 24 Stunden</td></tr>
+<tr><td>Testberichte für einen Kauf</td><td>Letztes Jahr – oder ab Erscheinen des Modells</td><td><code>Notebook Test bis 700 Euro after:2026-01-01</code></td></tr>
+<tr><td>Eine Anleitung für deine aktuelle Software</td><td>Seit der letzten großen Version</td><td><code>Windows 11 Akku sparen after:2025-10-01</code></td></tr>
+<tr><td>Wie war es früher? (z. B. vor ChatGPT, erschienen am 30.11.2022)</td><td>Nur alte Seiten</td><td><code>Künstliche Intelligenz Schule before:2022-11-30</code></td></tr>
+<tr><td>Zeitloses Wissen (Satz des Pythagoras, EVA-Prinzip)</td><td>Kein Filter nötig</td><td><code>EVA-Prinzip Erklärung</code></td></tr>
+</tbody></table></div>
+<div class="two" style="margin-top:20px">
+<div class="card"><h3>Vorsicht, Falle!</h3><ul>
+<li><b>Das Datum schätzt die Suchmaschine.</b> Manche Seiten ändern nur die Jahreszahl im Titel („Beste Notebooks 2026“), der Inhalt ist alt. Prüfe das Datum auf der Seite selbst und das Testdatum im Bericht.</li>
+<li><b>Zu eng gefiltert verliert gute Quellen.</b> Eine hervorragende Erklärung von 2023 fällt bei <code>after:2026-01-01</code> raus. Filter nur, wenn Aktualität wirklich zählt.</li>
+<li><b>Der Filter bleibt nicht gespeichert.</b> Bei einer neuen Suche steht er wieder auf „Beliebige Zeit“.</li></ul></div>
+<div class="card" style="border-color:var(--pink)"><h3>Mini-Übung (5 Minuten)</h3><ol style="padding-left:20px;margin:6px 0 0"><li>Suche <code>Notebook Test Schule</code> ohne Filter. Wie viele der ersten zehn Treffer sind älter als ein Jahr? (Datum steht oft grau vor dem Vorschautext.)</li><li>Wiederhole die Suche mit Tools → Letztes Jahr und dann mit <code>after:</code>. Gleiche Treffer?</li><li>Öffne einen Treffer: Stimmt das Datum auf der Seite mit dem in der Trefferliste überein?</li></ol></div>
+</div>
+</div></section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.pgrid label{font-size:14px;color:var(--mute)}
+.pgrid input,.pgrid select{width:100%;margin-top:3px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#071b31;color:var(--ink)}
+.ptab td,.ptab th{font-size:15px}.ptab td button{min-height:36px;padding:4px 10px}
+.amp-g{color:var(--ok)}.amp-y{color:var(--warn)}.amp-r{color:#ff9db7}
+</style>
+<section id="protokoll"><div class="wrap">
+<div class="kicker">Teil C · Profi-Trick im Detail</div>
+<h2>Rechercheprotokoll: Was du aufschreibst, findest du wieder</h2>
+<p class="lead">Profis notieren beim Recherchieren jede Suchanfrage. Das kostet pro Suche zehn Sekunden und spart später viel Zeit: Du findest Quellen wieder, kannst sie korrekt angeben und siehst schwarz auf weiß, welche Strategie zum Ziel geführt hat.</p>
+<div class="two">
+<div class="card"><h3>Was gehört in eine Zeile?</h3><ol style="padding-left:20px;margin:0">
+<li><b>Datum</b> der Suche</li>
+<li><b>Werkzeug:</b> Google, Ecosia, KI-Chat, Preisvergleich …</li>
+<li><b>Suchanfrage</b> genau so, wie du sie getippt hast – mit Operatoren und Filtern</li>
+<li><b>Ergebnis:</b> brauchbar ja/nein, kurz warum</li>
+<li><b>Beste Quelle:</b> Titel und Link (URL)</li>
+<li><b>Ampel</b> für diese Quelle</li>
+<li><b>Nächste Idee:</b> Was änderst du beim nächsten Versuch?</li></ol></div>
+<div class="card"><h3>Wo du protokollieren kannst</h3><ul>
+<li><b>Tabellenkalkulation:</b> eine Zeile pro Suche, sortier- und filterbar – ideal für die Kaufberatung.</li>
+<li><b>Heft oder Vorlage:</b> schnell und ohne Gerätewechsel.</li>
+<li><b>Lesezeichen-Ordner</b> pro Projekt, sinnvoll benannt (z. B. <code>2026-12_WIn_Notebook</code>).</li>
+<li><b>Browserverlauf</b> (Strg+H) als Notlösung, wenn du etwas vergessen hast – er zeigt aber nicht, <i>warum</i> du etwas gesucht hast.</li>
+<li><b>KI-Chats:</b> Verlauf speichern oder die Antwort mit Datum kopieren, sonst ist sie später nicht mehr nachprüfbar.</li></ul>
+<p style="margin:8px 0 0;font-size:15px;color:var(--mute)">Datenschutz (LB 3): Auch Suchmaschinen und KI-Anbieter speichern deine Suchen. Dein eigenes Protokoll gehört dir – deren Verlauf nicht.</p></div>
+</div>
+<h3 style="margin-top:32px">Beispiel: So sieht ein gutes Protokoll aus</h3>
+<div class="card" style="padding:8px 14px"><table class="stack"><thead><tr><th>Nr.</th><th>Werkzeug</th><th>Suchanfrage</th><th>Ergebnis</th><th>Nächste Idee</th></tr></thead><tbody>
+<tr><td>1</td><td>Google</td><td><code>bestes Notebook für Schule</code></td><td>✗ fast nur Shops und „Testsieger“-Seiten, teils von 2023</td><td>Shops ausschließen, Zeitraum setzen</td></tr>
+<tr><td>2</td><td>Google</td><td><code>Notebook Test Schule -amazon -idealo after:2026-01-01</code></td><td>◐ aktueller, aber viele Vergleichsportale</td><td>direkt bei unabhängigem Tester suchen</td></tr>
+<tr><td>3</td><td>Google, Web-Filter</td><td><code>Notebook Test site:test.de after:2026-01-01</code></td><td>✓ Stiftung-Warentest-Test 2026 gefunden <span class="amp-g">● grün</span></td><td>zweite unabhängige Quelle suchen</td></tr>
+</tbody></table></div>
+<p style="font-size:13px;color:var(--mute)">Beispielprotokoll, Ergebnisse nachgestellt.</p>
+<p><b>Was das Protokoll verrät:</b> Der Durchbruch kam in Versuch 3 durch <code>site:</code>. Beim nächsten Mal startest du gleich so – das ist der Lerneffekt.</p>
+<h3 style="margin-top:32px">Probier es aus: dein Protokoll-Werkzeug</h3>
+<div class="card">
+<div class="pgrid">
+<label>Werkzeug<select id="p-w"><option>Google</option><option>Google (Web-Filter)</option><option>Bing</option><option>Ecosia</option><option>DuckDuckGo</option><option>KI-Chat</option><option>Preisvergleich</option><option>Andere</option></select></label>
+<label style="grid-column:span 2">Suchanfrage<input id="p-q" placeholder="genau so, wie getippt"></label>
+<label>Brauchbar?<select id="p-r"><option>✓ ja</option><option>◐ teilweise</option><option>✗ nein</option></select></label>
+<label style="grid-column:span 2">Beste Quelle (Titel oder URL)<input id="p-s"></label>
+<label>Ampel<select id="p-a"><option>grün</option><option>gelb</option><option>rot</option><option>–</option></select></label>
+<label style="grid-column:span 2">Nächste Idee<input id="p-n"></label>
+</div>
+<div class="acts"><button id="p-add" style="background:var(--sky);color:#0a2540;font-weight:700;border-color:var(--sky)">Zeile hinzufügen</button><button id="p-copy">Für Tabellenkalkulation kopieren</button><button id="p-clear">Protokoll leeren</button></div>
+<div class="scroll" style="margin-top:14px"><table class="ptab"><thead><tr><th>Nr.</th><th>Datum</th><th>Werkzeug</th><th>Suchanfrage</th><th>Ergebnis</th><th>Quelle</th><th>Ampel</th><th>Nächste Idee</th><th></th></tr></thead><tbody id="p-body"></tbody></table></div>
+<p id="p-info" style="font-size:15px;color:var(--mute);margin:10px 0 0">Das Protokoll bleibt nur in diesem Browser gespeichert. „Kopieren“ und dann in Excel oder LibreOffice Calc in Zelle A1 einfügen (Strg+V) – jede Angabe landet in einer eigenen Spalte.</p>
+</div>
+<div class="card" style="margin-top:20px;border-color:var(--pink)"><h3>Auswerten: Welche Strategie hat funktioniert?</h3><ul style="margin:0">
+<li>Nach wie vielen Versuchen hattest du eine grüne Quelle?</li>
+<li>Welche Änderung (Operator, Filter, Werkzeug, Fachbegriff) hat den Unterschied gemacht?</li>
+<li>Was probierst du beim nächsten Mal gleich als Erstes?</li></ul></div>
+</div></section>
+
+<style>
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.form label{display:block;font-size:15px;color:var(--mute)}
+.form input,.form select{width:100%;margin-top:4px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#071b31;color:var(--ink)}
+.out{margin-top:20px;background:#071b31;border:1px solid var(--sky);border-radius:14px;padding:16px;font-size:19px;overflow-wrap:anywhere;min-height:60px}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.go a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.go a.main{background:var(--sky);color:#0a2540;font-weight:700}
+</style>
+<section id="baukasten"><div class="wrap">
+<div class="kicker">Teil C · Ausprobieren</div>
+<h2>Suchanfragen-Baukasten</h2>
+<p>Fülle nur die Felder aus, die du brauchst. Der Baukasten setzt die Operatoren richtig zusammen. Hinweis: Nicht jede Suchmaschine versteht alle Operatoren gleich gut; Google und Bing am zuverlässigsten.</p>
+<div class="card">
+<div class="form">
+<label>Suchbegriffe<input id="f-w" value="Notebook Test Schule"></label>
+<label>Genau diese Wortgruppe ("…")<input id="f-p" placeholder="z. B. bis 700 Euro"></label>
+<label>Ausschließen (−), mit Leerzeichen trennen<input id="f-x" value="amazon ebay"></label>
+<label>Nur auf dieser Website (site:)<input id="f-s" placeholder="z. B. test.de oder .bayern.de"></label>
+<label>Dateityp (filetype:)<select id="f-t"><option value="">egal</option><option>pdf</option><option>xlsx</option><option>docx</option><option>pptx</option><option>csv</option></select></label>
+<label>Erschienen nach (after:)<input id="f-a" type="date" value="2026-01-01"></label>
+<label>Erschienen vor (before:)<input id="f-b" type="date"></label>
+<label>Begriff muss im Titel stehen (intitle:)<input id="f-i" placeholder="z. B. Testsieger"></label>
+</div>
+<div class="out" id="q" aria-live="polite"></div>
+<div class="go" id="go"></div>
+</div>
+</div></section>
+
+<style>
+.sift{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(max-width:760px){.sift{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sift div{background:var(--panel);border-top:4px solid var(--pink);border-radius:12px;padding:16px}
+.sift b{font-size:34px;font-weight:300;color:var(--pink);display:block;line-height:1}
+.amp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+@media(max-width:760px){.amp{grid-template-columns:minmax(0,1fr)}}
+.amp div{border-radius:12px;padding:16px;color:#0a2540}.amp ul{margin:6px 0 0;padding-left:18px}
+</style>
+<section id="pruefen"><div class="wrap">
+<div class="kicker">Teil C · Bewerten</div>
+<h2>Erst prüfen, dann glauben</h2>
+<p>Faktenchecker lesen nicht zuerst eine Seite gründlich durch, sondern verlassen sie sofort und schauen nach, was <i>andere</i> über die Quelle sagen („seitwärts lesen“). Die SIFT-Methode in vier Schritten:</p>
+<div class="sift">
+<div><b>S</b><strong>Stopp</strong><br>Kenne ich die Quelle? Was will ich eigentlich wissen?</div>
+<div><b>I</b><strong>Investigiere die Quelle</strong><br>Wer steckt dahinter? Impressum, Wikipedia, „Name + Kritik“ suchen.</div>
+<div><b>F</b><strong>Finde bessere Berichte</strong><br>Was sagen zwei, drei unabhängige, seriöse Quellen?</div>
+<div><b>T</b><strong>Trace – zum Ursprung</strong><br>Wo kommt Zahl, Zitat oder Bild ursprünglich her?</div>
+</div>
+<h3 style="margin-top:32px">Dein Ampel-Raster für Quellen und KI-Antworten</h3>
+<div class="amp">
+<div style="background:var(--ok)"><b>Grün – verwenden</b><ul><li>Urheber und Datum klar</li><li>Methode/Belege nachvollziehbar</li><li>von unabhängigen Quellen bestätigt</li></ul></div>
+<div style="background:var(--warn)"><b>Gelb – nur mit Bestätigung</b><ul><li>Datum fehlt oder ist alt</li><li>Interessen erkennbar (Hersteller, Affiliate-Links)</li><li>KI-Antwort mit Quellenangaben</li></ul></div>
+<div style="background:#ff9db7"><b>Rot – nicht verwenden</b><ul><li>kein Impressum, anonym</li><li>reißerisch, keine Belege</li><li>KI-Antwort ohne prüfbare Quelle</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 6px}
+.toolbar button[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:700}
+.prog{flex:1 1 220px;display:flex;align-items:center;gap:10px;color:var(--mute);font-size:15px}
+.prog .track{flex:1;margin:0}
+.tasks{display:grid;gap:18px;margin-top:18px}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.task header{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.task .no{font-size:40px;font-weight:300;color:var(--pink);line-height:1;flex:none;width:52px}
+.task .hd{flex:1}.task h3{margin:0 0 4px}.lvl{color:var(--warn);font-size:15px}
+.sit{border-left:3px solid var(--sky);padding-left:14px;margin:14px 0;color:var(--ink)}
+.task ol{padding-left:22px;margin:8px 0}.task li{margin:4px 0}
+.why{font-size:15px;color:var(--mute)}
+.proto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:14px}
+.proto label{font-size:14px;color:var(--mute)}
+.proto textarea,.proto input{width:100%;margin-top:3px;background:#071b31;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hintbox,.sol{margin-top:12px;border-radius:12px;padding:14px 16px}
+.hintbox{background:#071b31;border:1px dashed var(--warn)}.sol{background:#0b2b22;border:1px solid var(--ok)}
+.sol h4,.hintbox h4{margin:0 0 6px;font-size:16px}
+.done-on{background:var(--ok)!important;color:#0a2540!important;font-weight:700}
+.task.solved{border-color:var(--ok)}
+.teach{display:none}.showsol .teach{display:inline-flex}
+</style>
+<section id="aufgaben"><div class="wrap">
+<div class="kicker">Teil D · Rechercheaufgaben</div>
+<h2>12 Aufgaben für bessere Suchstrategien</h2>
+<p class="lead">Keine Aufgabe ist mit einer einzigen Suche erledigt. Protokolliere jeden Versuch: Welche Suchanfrage, wie viele Versuche, welche Quelle? Vergleicht danach eure Strategien – meist gibt es mehrere gute Wege.</p>
+<div class="card" style="margin-top:14px"><b>So arbeitest du:</b> 1. Erst planen (Suchbegriffe sammeln, Werkzeug wählen) · 2. Suchen und jede Anfrage notieren · 3. Ergebnis mit Quelle und Datum festhalten · 4. Mit Ampel bewerten. Hilfekarten kosten nichts – aber probier es erst ohne. Deine Einträge bleiben nur in diesem Browser gespeichert.</div>
+<div class="toolbar">
+<span style="color:var(--mute)">Niveau:</span>
+<button data-f="0" aria-pressed="true">Alle</button><button data-f="1" aria-pressed="false">⭐ Basis</button><button data-f="2" aria-pressed="false">⭐⭐ Standard</button><button data-f="3" aria-pressed="false">⭐⭐⭐ Experte</button>
+<div class="prog"><span id="pt">0 von 12 erledigt</span><div class="track"><div class="fill" id="pf" style="width:0"></div></div></div>
+</div>
+<div class="toolbar"><button id="teachBtn" aria-pressed="false">Lehrkraft: Lösungen einblenden</button></div>
+<div class="tasks" id="tasks"></div>
+</div></section>
+
+<style>
+.tnote{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.src li{margin:6px 0;font-size:15px;overflow-wrap:anywhere}
+footer{padding:30px 0 60px;color:var(--mute);font-size:14px}
+</style>
+<section id="lehrkraft"><div class="wrap">
+<div class="kicker">Für die Lehrkraft</div>
+<h2>Einsatz im Unterricht</h2>
+<div class="tnote">
+<div class="card"><h3>Ablaufvorschlag (W6–W7, 3 Std. + Puffer)</h3><ul>
+<li><b>Std. 1:</b> Einstieg mit der Hero-Ergebnisseite („Was ist hier Werbung, was KI, was echtes Ergebnis?“) → Faktencheck Buch, vier Typen, Ranking (Hefteintrag).</li>
+<li><b>Std. 2:</b> KI oder Suchmaschine (Entscheidungshelfer), Operator-Ratespiel, Baukasten; dann Aufgaben 1, 2, 6 in Tandems als Such-Wettrennen.</li>
+<li><b>Std. 3:</b> Wahlaufgaben nach Niveau; Strategievergleich im Plenum: Wer brauchte die wenigsten Versuche – und warum?</li>
+<li><b>Anschluss:</b> Aufgabe 12 leitet zur Nutzwertanalyse in der Tabellenkalkulation (Projekt B) über.</li></ul></div>
+<div class="card"><h3>Hinweise</h3><ul>
+<li>Aufgaben 3, 10: KI-Chatbots haben Altersgrenzen und Datenschutzfragen (LB 3). Ggf. Demonstration am Beamer durch die Lehrkraft oder schulisch freigegebenes Tool.</li>
+<li>Aufgabe 3: Gründungsdaten der Schule vorab auf der Schulhomepage prüfen und in die Lösung übernehmen.</li>
+<li>Aufgabe 5: ein Beispielbild selbst bereitstellen (z. B. älteres Unwetterfoto aus einem dpa- oder BR24-Faktencheck).</li>
+<li>Zahlen wie Marktanteile ändern sich monatlich – Lösungen sind Stand Dezember 2026.</li>
+<li>Differenzierung: ⭐ = Operatoren und Filter anwenden, ⭐⭐ = Strategien kombinieren und Quellen prüfen, ⭐⭐⭐ = Widersprüche auflösen und Strategien begründen.</li></ul></div>
+</div>
+</div></section>
+
+<section id="quellen"><div class="wrap">
+<div class="kicker">Quellen</div>
+<h2>Belege (abgerufen am 15.12.2026)</h2>
+<ul class="src" id="src"></ul>
+</div></section>
+<footer class="wrap">Wirtschaftsinformatik · Jahrgangsstufe 9 · Aventinus-Gymnasium Burghausen · LehrplanPLUS WIn9 LB 2.1</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const B={ok:'<span class="badge b-ok">gilt</span>',w:'<span class="badge b-w">teilweise</span>',x:'<span class="badge b-x">veraltet</span>'};
+
+const fc=[
+["Indexbasierte Suchmaschinen sind am weitesten verbreitet (M2).","Stimmt weiterhin: Google hatte im November 2026 in Deutschland rund 88 % Marktanteil, Bing rund 7 %. Neu: Derselbe Index liefert heute auch das Material für KI-Antworten.","ok"],
+["Katalogbasierte Suchmaschinen, Beispiel Open Directories (M2).","Das größte offene Verzeichnis DMOZ wurde im März 2017 geschlossen; der Nachfolger Curlie ist eine Nische. Von Menschen ausgewählte Listen gibt es aber noch: Kindersuchmaschinen wie fragFINN, Bibliothekskataloge, Linklisten von Verbraucherzentralen oder die Einzelnachweise bei Wikipedia.","x"],
+["Metasuchmaschinen werden nur noch wenig genutzt (M2).","Stimmt. Wichtiger ist heute: Viele „Alternativen“ wie DuckDuckGo, Startpage oder Ecosia zeigen im Kern Ergebnisse aus dem Index von Bing oder Google. Seit Microsoft die öffentliche Bing-Schnittstelle im August 2025 abgeschaltet hat, ist das für kleine Anbieter schwieriger. Neu: Ecosia und Qwant bauen mit Staan einen eigenen europäischen Index auf, seit 2026 auch in Deutschland.","w"],
+["Es gibt drei Typen von Suchmaschinen.","Es fehlt ein vierter Typ: KI-Antwortmaschinen (generative Suche). Googles KI-Übersicht und KI-Modus (in Deutschland seit Oktober 2025), ChatGPT-Suche oder Perplexity schreiben aus mehreren Quellen eine eigene Antwort.","x"],
+["Google benötigt 19 Serverzentren weltweit (Bild M2).","Die Zahl stammt aus 2019 und ist überholt. Wie viele es heute sind – siehe Aufgabe 2!","x"],
+["Ranking aus Keywords, Verlinkung, Aktualität, Lokalität und Klickverhalten (M3).","Die Faktoren gibt es noch, aber Suchmaschinen verstehen heute die Bedeutung einer Frage statt nur Wörter zu zählen, und Qualität und Vertrauenswürdigkeit zählen stärker. Details im nächsten Abschnitt.","w"]];
+$('#fc').innerHTML=fc.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${B[r[2]]}</td></tr>`).join('');
+
+const types=[
+{n:"Indexbasiert",tag:"",t:"Crawler (Programme) lesen automatisch Milliarden Webseiten, ein Index speichert, welche Wörter und Inhalte wo stehen. Bei deiner Anfrage wird nur noch im Index nachgeschlagen und sortiert.",ex:"Google, Bing, eigener Teil-Index: Brave Search, Ecosia/Qwant (Staan)",use:"Fast alles: aktuelle Infos, Originalquellen, Websites finden."},
+{n:"Katalogbasiert",tag:"",t:"Menschen wählen Seiten aus, ordnen sie Kategorien zu und prüfen sie. Wenige, dafür geprüfte Treffer.",ex:"Kindersuchmaschinen (fragFINN), Bibliothekskataloge (OPAC), kuratierte Linklisten",use:"Geschützte, geprüfte Startpunkte; Bücher und Fachliteratur."},
+{n:"Meta & „Weiterreicher“",tag:"",t:"Klassische Metasuchmaschinen fragen mehrere Suchmaschinen und mischen die Treffer. Viele heutige Alternativen haben keinen (vollständigen) eigenen Index, sondern zeigen Treffer eines großen Anbieters mit anderem Datenschutz.",ex:"MetaGer, SearXNG; Startpage (Google-Treffer), DuckDuckGo (v. a. Bing-Treffer)",use:"Datenschutz: Suche ohne Profilbildung beim großen Anbieter."},
+{n:"KI-Antwortmaschine",tag:"NEU",t:"Ein Sprachmodell zerlegt deine Frage, sucht im Index nach passenden Seiten und schreibt daraus eine zusammenhängende Antwort, oft mit Quellenlinks. Bequem – aber die Antwort kann Fehler enthalten, und du siehst die Originalquellen nur, wenn du klickst.",ex:"Google KI-Übersicht und KI-Modus, ChatGPT-Suche, Perplexity, Copilot",use:"Überblick, Erklärungen, komplexe Fragen – immer mit Gegenprüfung."}];
+$('#types').innerHTML=types.map((x,i)=>`<button class="type" data-i="${i}" aria-pressed="${i==0}"><b>${x.n}</b>${x.tag?`<span class="new">${x.tag}</span>`:''}</button>`).join('');
+const showType=i=>{const x=types[i];$('#typeInfo').innerHTML=`<h3>${x.n}</h3><p>${x.t}</p><p><b>Beispiele:</b> ${x.ex}</p><p><b>Gut für:</b> ${x.use}</p>`;$$('.type').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
+$('#types').addEventListener('click',e=>{const b=e.target.closest('.type');if(b)showType(+b.dataset.i)});showType(0);
+
+const flow=[
+{n:"Crawlen",d:"Crawler folgen Links von Seite zu Seite und laden Inhalte herunter – laufend, nicht nur einmal. Website-Betreiber können mit einer Datei (robots.txt) festlegen, was gelesen werden darf."},
+{n:"Indexieren",d:"Text, Bilder, Videos und Strukturdaten werden analysiert und in einem riesigen Verzeichnis gespeichert – ähnlich dem Stichwortverzeichnis eines Buchs, nur mit Hunderten Milliarden Seiten."},
+{n:"Ranking",d:"Für deine Anfrage werden passende Seiten gesucht und sortiert. Dabei wirken viele Systeme zusammen: Bedeutung der Anfrage, Qualität, Aktualität, Standort, Gerät und mehr."},
+{n:"Ergebnisseite",d:"Ganz oben stehen oft Anzeigen („Gesponsert“), dann ggf. eine KI-Übersicht, Kästen (Karten, Videos, Shopping) und erst dann die klassischen Treffer. Tipp: Der Filter „Web“ zeigt nur Links (Anleitung in Teil C)."}];
+$('#flow').innerHTML=flow.map((x,i)=>`<button class="step" data-i="${i}" aria-pressed="${i==0}"><span class="n">Station ${i+1}</span><b>${x.n}</b></button>`).join('');
+const showFlow=i=>{$('#flowInfo').innerHTML=`<h3>${flow[i].n}</h3><p style="margin:0">${flow[i].d}</p>`;$$('.step').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
+$('#flow').addEventListener('click',e=>{const b=e.target.closest('.step');if(b)showFlow(+b.dataset.i)});showFlow(0);
+
+const fo=[
+["w","Keywords im Text","Statt Wörter abzugleichen, verstehen KI-Sprachmodelle die Absicht: Synonyme, Tippfehler und ganze Fragen werden erkannt. Die Seite muss die Frage wirklich beantworten."],
+["w","Verlinkungen (PageRank)","Links von vertrauenswürdigen Seiten zählen noch, sind aber nur ein Signal unter vielen. Gekaufte Links werden abgestraft."],
+["ok","Aktualität","Bei Nachrichten, Preisen oder Ereignissen wichtiger denn je; bei zeitlosem Wissen weniger."],
+["ok","Lokalität","Standort und Sprache prägen die Treffer stark („in der Nähe“, Karten, lokale Geschäfte)."],
+["ok","Nutzerverhalten","Wie Menschen mit Treffern umgehen, fließt ein; im US-Kartellverfahren gegen Google wurde 2023 bekannt, dass Klickdaten ausgewertet werden."]];
+const fn=[
+["Qualität & Vertrauen","Google bevorzugt nach eigenen Angaben hilfreiche, verlässliche Inhalte von Menschen mit Erfahrung und Fachwissen – Stichwort E-E-A-T, erklärt im nächsten Abschnitt."],
+["Personalisierung","Suchverlauf, angemeldetes Konto und Gerät verändern die Trefferliste: Zwei Personen sehen nicht dasselbe."],
+["Technik der Seite","Mobilfreundlichkeit, Ladezeit und sichere Verbindung (https) spielen mit."],
+["Werbung","Anzeigen stehen vor den echten Treffern – sie sind gekauft, nicht „gerankt“."],
+["SEO und KI-Spam","Firmen optimieren Seiten gezielt für Suchmaschinen; massenhaft KI-generierte Seiten versuchen, nach oben zu kommen."]];
+const ic={k:'<path d="M6 10h28M6 20h20M6 30h24" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="33" cy="29" r="6" stroke="currentColor" stroke-width="3.5" fill="none"/><path d="M37 33l5 5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',l:'<circle cx="9" cy="21" r="6" fill="currentColor"/><circle cx="33" cy="9" r="6" fill="currentColor"/><circle cx="33" cy="33" r="6" fill="currentColor"/><path d="M9 21L33 9M9 21L33 33" stroke="currentColor" stroke-width="3"/>',a:'<circle cx="21" cy="21" r="16" stroke="currentColor" stroke-width="4" fill="none"/><path d="M21 11v10l7 5" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>',o:'<path d="M21 39s-13-13-13-22a13 13 0 0126 0c0 9-13 22-13 22z" fill="currentColor"/><circle cx="21" cy="17" r="5" fill="#fff"/>'};
+const Q=[
+{k:'k',n:'Keywords im Text',c:'#8fd3ff',tr:'verändert',d:'Die Suchmaschine zählte und gewichtete Wörter: „Fußballweltmeisterschaft“ zählte mehr als „in“.',h:'Sprach-KI versteht die Bedeutung und die Absicht hinter der Frage: Synonyme, Tippfehler und ganze Sätze werden erkannt. Eine Seite muss die Frage wirklich beantworten, nicht nur die Wörter enthalten.',b:'„Laptop Akku hält nicht lange“ findet auch Seiten über „Akkulaufzeit beim Notebook verbessern“.',m:'Beschreibe genau, was du wissen willst – Fachbegriffe helfen trotzdem.'},
+{k:'l',n:'Verlinkungen',c:'#ff9db7',tr:'weniger dominant',d:'PageRank: Jeder Link ist wie eine Empfehlung. Viele Links = wichtige Seite.',h:'Es zählt vor allem, wer verlinkt: Ein Link von einer Behörde oder Universität wiegt mehr als hundert Links von Spam-Seiten. Gekaufte Links verstoßen gegen Googles Regeln. Links sind nur noch ein Signal unter vielen.',b:'Eine Seite des BSI wird von Schulen, Zeitungen und Ministerien verlinkt – das spricht für ihre Bedeutung.',m:'Viel verlinkt heißt bekannt – nicht automatisch richtig.'},
+{k:'a',n:'Aktualität',c:'#ffd27a',tr:'bleibt wichtig',d:'Je nach Frage zählen neue Dokumente oder bewährte, oft verlinkte ältere.',h:'Unverändert gültig: Bei Nachrichten, Preisen und Ergebnissen kommen neue Seiten nach oben, bei zeitlosem Wissen bewährte. Allerdings ist nicht jedes Datum auf einer Seite ehrlich – manche aktualisieren nur die Jahreszahl im Titel.',b:'„Bundesliga Tabelle“ braucht die Seite von heute, „Satz des Pythagoras“ nicht.',m:'Prüfe das Datum selbst – oder erzwinge es mit Tools → Zeitraum bzw. after:.'},
+{k:'o',n:'Lokalität',c:'#7be0a6',tr:'wichtiger geworden',d:'Standort und Sprache: Seiten mit .de und auf Deutsch werden bei deutschen Nutzern bevorzugt.',h:'Durch Smartphones kennt die Suchmaschine deinen Standort oft genau. „In der Nähe“ muss man nicht mehr eintippen: Karten, Geschäfte und lokale Nachrichten erscheinen automatisch.',b:'„Pizza“ liefert in Burghausen andere Treffer als in Hamburg.',m:'Deine Trefferliste ist nicht die deines Nachbarn.'}];
+$('#quad').innerHTML=Q.map((q,i)=>`<button class="qd" data-i="${i}" aria-pressed="${i==0}" style="background:${q.c}"><svg viewBox="0 0 42 42" aria-hidden="true">${ic[q.k]}</svg><span><b>${i+1}. ${q.n}</b><br><span class="tr">${q.tr}</span></span></button>`).join('')+'<div class="hub"><span><b>Ranking</b>deiner Suchanfrage</span></div>';
+const showQ=i=>{const q=Q[i];$('#qinfo').innerHTML=`<div class="kicker" style="color:${q.c}">Bereich ${i+1} · ${q.tr}</div><h3>${q.n}</h3><div class="dt"><div><small>2019 (Buch, M3)</small>${q.d}</div><div><small>2026</small>${q.h}</div></div><p style="margin:0"><b>Beispiel:</b> ${q.b}</p><p class="merk"><b>Merksatz:</b> ${q.m}</p>`;$$('.qd').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
+$('#quad').addEventListener('click',e=>{const b=e.target.closest('.qd');if(b)showQ(+b.dataset.i)});showQ(0);
+$('#facOld').innerHTML=fo.map(x=>`<div class="fac">${B[x[0]]}<div><b>${x[1]}</b><br>${x[2]}</div></div>`).join('');
+$('#facNew').innerHTML=fn.map(x=>`<div class="fac"><span class="badge b-x" style="background:#5b1a2e">neu</span><div><b>${x[0]}</b><br>${x[1]}</div></div>`).join('');
+
+const stats=[
+["76 %","der KI-nutzenden Jugendlichen setzen KI zur Informationssuche ein – erstmals das häufigste Einsatzgebiet (JIM-Studie 2026)."],
+["1 von 4","Jugendlichen verlässt sich laut JIM 2026 bei der Suche nur auf die eingeblendete KI-Antwort."],
+["45 %","der KI-Antworten zu Nachrichten hatten in einer Studie von 22 Rundfunkanstalten (EBU/BBC, 2025) mindestens ein erhebliches Problem."],
+["8 % statt 15 %","Mit KI-Übersicht klickten Google-Nutzer in einer US-Studie (Pew, 2025) seltener auf ein Suchergebnis."]];
+$('#stats').innerHTML=stats.map(s=>`<div class="stat"><div class="big">${s[0]}</div><p>${s[1]}</p></div>`).join('');
+
+const adv=[
+["Ich verstehe ein Thema nicht","KI zuerst","Lass dir den Begriff erklären und nach Fachwörtern fragen. Dann mit diesen Fachwörtern in der Suchmaschine gezielt nach einer seriösen Quelle suchen."],
+["Aktueller Preis / Angebot","Beides – KI findet, du prüfst","KI-Assistenten mit Websuche (z. B. Shopping-Funktionen in ChatGPT oder im Google KI-Modus) können heute Preise aus Händler- und Produktdatenbanken abrufen und Angebote vergleichen – gut, um schnell einzugrenzen. Tests zeigen aber: Die genannten Preise sind nicht immer tagesaktuell, Versandkosten fehlen, Angebote sind schon ausverkauft oder ein unbekannter bzw. unseriöser Shop wird empfohlen. Deshalb: Den Preis immer selbst auf der Händlerseite bestätigen (inkl. Versand und Lieferzeit), im Preisvergleich den Preisverlauf ansehen und den Shop prüfen (Impressum, Bewertungen, Fakeshop-Finder der Verbraucherzentrale)."],
+["Eine Zahl oder Statistik","Suchmaschine","Zahlen werden im Netz ständig abgeschrieben, gerundet und aus dem Zusammenhang gerissen – auch von KI. Ziel der Suche ist deshalb nicht irgendeine Seite mit der Zahl, sondern die <b>Stelle, die sie erhoben hat</b>: Statistikamt, Behörde oder Studienherausgeber. Dort stehen auch Stand, Definition und Methode.",`<div class=\"exs\"><h4>Die Strategie in drei Schritten</h4><div class=\"steps3\"><div><b>1. Herausgeber finden</b><br>Wer hat die Zahl erhoben? Zeitungsartikel nennen ihn meist („laut Statistischem Bundesamt …“), Statistik-Portale unter „Quelle“.</div><div><b>2. Direkt dort suchen</b><br>Mit <code>site:</code> auf die Domain des Herausgebers begrenzen, mit <code>filetype:pdf</code> Berichte und Studien finden.</div><div><b>3. Zahl prüfen</b><br>Welches Jahr? Wer wurde gezählt? Prozent von wem? Erst dann zitieren – mit Quelle und Stand.</div></div><h4>Beispiele: von der Frage zur Suchanfrage</h4><table class=\"stack\"><thead><tr><th>Deine Frage</th><th>Suchanfrage</th><th>Warum so?</th></tr></thead><tbody><tr><td>Wie viele Einwohner hat Burghausen?</td><td><code>Einwohnerzahlen Burghausen site:statistik.bayern.de</code><br><br>Profi: <code>09171112 site:statistik.bayern.de</code></td><td>Das Bayerische Landesamt für Statistik führt die amtlichen Zahlen jeder Gemeinde – aber als Tabellen (PDF), nicht als fertige Antwort. Also: Stichwörter statt ganzer Frage, die Ausgabe mit dem neuesten Stichtag öffnen und mit Strg+F „Burghausen“ suchen. Achtung: Amtliche Zahlen erscheinen mit einigen Monaten Verzögerung. Profi-Trick: 09171112 ist der amtliche Gemeindeschlüssel von Burghausen und führt direkt zum Gemeindeprofil „Statistik kommunal“.</td></tr><tr><td>Wie viele Haushalte in Deutschland besitzen einen Laptop?</td><td><code>Ausstattung private Haushalte Laptop site:destatis.de</code></td><td>Das Statistische Bundesamt erhebt die Ausstattung der Haushalte regelmäßig. Fachbegriff „Ausstattung“ aus der Amtssprache verwenden.</td></tr><tr><td>Wie viele Jugendliche nutzen KI zur Informationssuche?</td><td><code>JIM-Studie 2026 filetype:pdf site:mpfs.de</code></td><td>Die Zahl stammt aus der JIM-Studie; der Herausgeber (mpfs) stellt sie als PDF bereit. So landest du nicht bei einem Artikel, der sie verkürzt.</td></tr><tr><td>Wie gefährlich ist Phishing in Deutschland gerade?</td><td><code>Lage der IT-Sicherheit filetype:pdf site:bsi.bund.de</code></td><td>Das BSI veröffentlicht jährlich einen Lagebericht mit Zahlen zu Angriffen (passt auch zu LB 4).</td></tr><tr><td>Wie viel kostet ein Notebook im Durchschnitt?</td><td><code>Durchschnittspreis Notebook Deutschland after:2026-01-01</code></td><td>Hier gibt es keine amtliche Zahl – Marktforscher und Verbände nennen Werte. Zeitfilter setzen und mehrere Quellen vergleichen.</td></tr></tbody></table><h4>Typische Fallen</h4><ul style=\"margin:0\"><li><b>Ohne Datum:</b> Eine Zahl von 2019 wird 2026 noch überall abgeschrieben.</li><li><b>Verschiedene Grundgesamtheiten:</b> „76 % der KI-Nutzenden“ ist etwas anderes als „76 % aller Jugendlichen“.</li><li><b>KI-Zahlen:</b> Frag nach Quelle und Tabellenname und öffne den Link. Steht die Zahl dort nicht, gilt sie als nicht belegt.</li></ul></div>`],
+["Vergleich mehrerer Produkte","Beides","KI hilft beim Kriterienkatalog, Suchmaschine findet unabhängige Tests (mit Datum!). Am Ende: Tabelle."],
+["Nachrichten / was ist gerade passiert","Suchmaschine","News-Filter und Zeitraum nutzen, seriöse Redaktionen vergleichen. KI-Assistenten geben Nachrichten häufig ungenau wieder."],
+["Ist dieses Bild/Video echt?","Suchmaschine","Rückwärts-Bildersuche (Google Lens, Bing, TinEye) und Faktencheck-Seiten; Zeitraum-Filter."],
+["Lokales oder sehr Spezielles","Suchmaschine","Website der Stadt, Schule, Firma direkt; Karten. Zu Nischenthemen erfinden KI-Tools leicht plausible Details."]];
+$('#qbtns').innerHTML=adv.map((a,i)=>`<button data-i="${i}" aria-pressed="false">${a[0]}</button>`).join('');
+const showAdv=i=>{const a=adv[i];$('#adv').innerHTML=`<div class="kicker">${a[0]}</div><h3>Empfehlung: ${a[1]}</h3><p style="margin:0">${a[2]}</p>${a[3]||''}`;$$('#qbtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))};
+$('#qbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showAdv(+b.dataset.i)});showAdv(0);
+
+const ops=[
+['"…"','Exakte Wortgruppe',"ja","Funktioniert. Erzwingt genau diese Wörter in dieser Reihenfolge, z. B. \"bis 700 Euro\"."],
+['−wort','Begriff ausschließen',"ja","Funktioniert: Notebook Test -amazon. Kein Leerzeichen nach dem Minus!"],
+['site:','Nur eine Website/Domain',"ja","Funktioniert: site:test.de oder site:.bayern.de (alle bayerischen Behördenseiten). Wichtig: site: filtert nur die Trefferliste. Es durchsucht nicht die Datenbank der Website und liefert keine fertige Antwort. Kombiniere es mit Stichwörtern statt ganzer Sätze und suche im Dokument dann mit Strg+F weiter."],
+['filetype:','Dateityp',"ja","Funktioniert: filetype:pdf findet Studien, Berichte, Anleitungen."],
+['OR','Entweder-oder',"ja","Funktioniert, in GROSSBUCHSTABEN: Akku OR Akkulaufzeit."],
+['before: / after:','Zeitraum',"ja","Funktioniert bei Google: after:2026-01-01. Alternativ: Tools → Beliebige Zeit."],
+['intitle:','Wort im Seitentitel',"ja","Funktioniert meist: intitle:Testsieger."],
+['*','Platzhalter',"teils","Wird unzuverlässig ausgewertet, z. B. in Zitaten: \"Wer * sät, wird Sturm ernten\"."],
+['+wort','Wort erzwingen',"nein","Abgeschafft (2011). Stattdessen das Wort in Anführungszeichen setzen."],
+['~wort','Synonyme',"nein","Abgeschafft (2013) – Google sucht Synonyme ohnehin automatisch."],
+['cache:','Gespeicherte Kopie',"nein","Anfang 2024 abgeschafft. Ersatz: Wayback Machine (web.archive.org)."],
+['related: / link: / info:','Ähnliche/verlinkende Seiten',"nein","Nicht mehr zuverlässig bzw. eingestellt – in alten Spickzetteln noch zu finden."]];
+const opB={ja:'<span class="badge b-ok">funktioniert</span>',teils:'<span class="badge b-w">unzuverlässig</span>',nein:'<span class="badge b-x">abgeschafft</span>'};
+$('#ops').innerHTML=ops.map((o,i)=>`<button class="opc" aria-expanded="false" data-i="${i}"><code>${o[0].replace(/</g,'&lt;')}</code><br><b>${o[1]}</b><span class="hint">Tippen zum Aufdecken</span><span class="ans">${opB[o[2]]}<br>${o[3]}</span></button>`).join('');
+$('#ops').addEventListener('click',e=>{const b=e.target.closest('.opc');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!='true')});
+
+const tips=[
+["Filter „Web“ statt Ablenkung","Bei Google unter „Mehr“ → „Web“: nur Links, keine KI-Übersicht, keine Kästen. Wie es genau geht, steht im nächsten Abschnitt."],
+["Mit der KI Suchwörter finden","Frag: „Welche Fachbegriffe nutzen Experten für …?“ – und suche dann mit diesen Begriffen selbst."],
+["Zeitraum festlegen","Tools → Beliebige Zeit oder after:. Ein Testbericht von 2022 hilft bei einem Kauf 2026 wenig. Anleitung und Beispiele weiter unten."],
+["Strg+F auf der Seite","Lange Seiten nicht lesen, sondern das Stichwort direkt anspringen (am Handy: „Auf Seite suchen“)."],
+["Wikipedia als Sprungbrett","Nicht zitieren, sondern unten bei den Einzelnachweisen die Originalquellen holen."],
+["Auf Englisch suchen","Zu Technikthemen gibt es auf Englisch oft zehnmal mehr Material; Übersetzer helfen beim Lesen."],
+["Rückwärts-Bildersuche","Bild in Google Lens, Bing oder TinEye hochladen: Wo tauchte es zuerst auf?"],
+["Wayback Machine","Gelöschte oder geänderte Seiten auf web.archive.org in alten Versionen ansehen."],
+["Behörden direkt","site:bund.de, site:bayern.de, site:destatis.de – amtlich und werbefrei."],
+["KI zur Quelle zwingen","„Nenne zu jeder Aussage eine Quelle mit Link und Datum.“ Dann jeden Link anklicken: Steht das dort wirklich?"],
+["Zweite Suchmaschine","Gleiche Frage bei Bing, Ecosia oder Startpage stellen – andere Treffer, andere Perspektive."],
+["Protokoll führen","Suchanfragen notieren spart Zeit beim Wiederfinden und zeigt dir, welche Strategie funktioniert. Vorlage und Protokoll-Werkzeug weiter unten."]];
+const wv={all:`<div class="box" style="background:#f6f8fb"><small>Gesponsert</small><div class="lnk">Powerbanks fürs Notebook – jetzt kaufen</div></div><div class="box" style="background:linear-gradient(120deg,#eef4ff,#fdeef4)"><small>Übersicht mit KI</small><div>Um die Akkulaufzeit zu verlängern, kannst du die Helligkeit senken, den Energiesparmodus nutzen …</div></div><div class="box" style="background:#f6f8fb"><small>Andere fragten auch</small><div>Wie lange hält ein Notebook-Akku? · Soll man den Akku immer laden?</div></div><div class="box" style="background:#f6f8fb"><small>Videos</small><div>▶ 10 Akku-Tricks · ▶ Akku richtig laden</div></div><div class="box"><small>fachmagazin.example › ratgeber</small><div class="lnk">Notebook-Akku: So hält er länger</div></div><div class="cnt">Sichtbare Webseiten-Links ohne Scrollen: 1</div>`,web:`<div class="box"><small>fachmagazin.example › ratgeber</small><div class="lnk">Notebook-Akku: So hält er länger</div></div><div class="box"><small>verbraucherzentrale.example › energie</small><div class="lnk">Akkus richtig laden und pflegen</div></div><div class="box"><small>hersteller.example › support</small><div class="lnk">Energieeinstellungen für längere Laufzeit</div></div><div class="box"><small>forum.example › thread</small><div class="lnk">Akku hält nur noch 2 Stunden – Tipps?</div></div><div class="box"><small>wiki.example › Lithium-Ionen-Akku</small><div class="lnk">Lithium-Ionen-Akkumulator</div></div><div class="cnt">Sichtbare Webseiten-Links ohne Scrollen: 5 – du entscheidest selbst, welcher Quelle du traust.</div>`};
+const showW=v=>{$('#wres').innerHTML=wv[v];$$('#wtabs [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))};
+$('#wtabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)showW(b.dataset.v)});showW('all');
+$('#tips').innerHTML=tips.map(t=>`<div class="tip"><b>${t[0]}</b><p>${t[1]}</p></div>`).join('');
+
+const enc=encodeURIComponent;
+const buildQ=()=>{
+ const v=id=>$(id).value.trim();let q=[];
+ if(v('#f-w'))q.push(v('#f-w'));
+ if(v('#f-p'))q.push('"'+v('#f-p').replace(/"/g,'')+'"');
+ if(v('#f-i'))q.push('intitle:'+v('#f-i').split(/\s+/)[0]);
+ if(v('#f-x'))q.push(...v('#f-x').split(/\s+/).map(w=>'-'+w.replace(/^-/,'')));
+ if(v('#f-s'))q.push('site:'+v('#f-s').replace(/^https?:\/\//,'').replace(/\/$/,''));
+ if(v('#f-t'))q.push('filetype:'+v('#f-t'));
+ if(v('#f-a'))q.push('after:'+v('#f-a'));
+ if(v('#f-b'))q.push('before:'+v('#f-b'));
+ const s=q.join(' ');$('#q').textContent=s||'Fülle mindestens ein Feld aus.';
+ const e=enc(s);
+ $('#go').innerHTML=s?`<a class="main" href="https://www.google.com/search?q=${e}&udm=14" target="_blank" rel="noopener">Google (Web-Filter)</a><a href="https://www.google.com/search?q=${e}" target="_blank" rel="noopener">Google normal</a><a href="https://www.bing.com/search?q=${e}" target="_blank" rel="noopener">Bing</a><a href="https://www.ecosia.org/search?q=${e}" target="_blank" rel="noopener">Ecosia</a><a href="https://duckduckgo.com/?q=${e}" target="_blank" rel="noopener">DuckDuckGo</a><a href="https://www.startpage.com/do/search?query=${e}" target="_blank" rel="noopener">Startpage</a><button id="cp">Kopieren</button>`:'';
+};
+$$('.form input,.form select').forEach(el=>el.addEventListener('input',buildQ));
+$('#go').addEventListener('click',async e=>{if(e.target.id=='cp'){try{await navigator.clipboard.writeText($('#q').textContent);e.target.textContent='Kopiert ✓'}catch(_){e.target.textContent='Bitte markieren'}}});
+buildQ();
+
+const T=[
+{l:1,t:"Operator-Duell: der unabhängige Test",s:"Du suchst für die Kaufberatung einen unabhängigen Testbericht zu Notebooks bis 700 €, der 2026 erschienen ist. Shops und Vergleichsportale mit Kauf-Links willst du nicht.",a:["Suche zuerst ganz normal (ohne Operatoren). Notiere, wie viele der ersten zehn Treffer Shops, Vergleichsportale oder Anzeigen sind.","Verbessere die Suche mit mindestens drei Operatoren oder Filtern.","Vergleiche: Wie viele brauchbare Treffer liefern die beiden Suchen?"],
+h:["Welche Organisationen in Deutschland testen Produkte unabhängig? Ihre Domain kannst du mit site: festlegen.","Mit -amazon -idealo usw. wirfst du Shops raus; after:2026-01-01 oder Tools → Zeitraum sichert die Aktualität.","Beispiel: Notebook Test site:test.de after:2026-01-01 – oder: \"Notebook\" Test 2026 -amazon -idealo -ebay"],
+sol:"Unabhängige Tester: Stiftung Warentest (test.de), Fachmagazine wie c't/heise (heise.de) oder Computerbild. Gute Anfragen kombinieren site: oder Minus-Operatoren mit einem Zeitfilter. Erwartung: Ohne Operatoren sind meist mehr als die Hälfte der Top-10-Treffer kommerziell (Shops, Portale mit Affiliate-Links). Diskussion: Ist ein Vergleichsportal unabhängig? (Nein, wenn es pro Kauf Provision bekommt.) Hinweis: test.de-Ergebnisse sind teils kostenpflichtig – das Inhaltsverzeichnis des Tests reicht für die Aufgabe."},
+{l:1,t:"Die Zahl aus dem Buch",s:"Im Schulbuch steht (Stand 2019), Google brauche 19 Serverzentren weltweit. Stimmt das heute noch?",a:["Finde die aktuelle Zahl der Google-Rechenzentren.","Gib an, ob deine Quelle eine Primärquelle (Google selbst) oder eine Sekundärquelle (Bericht über Google) ist.","Erkläre, warum verschiedene Seiten unterschiedliche Zahlen nennen könnten."],
+h:["Unternehmen veröffentlichen solche Angaben oft auf einer „Über uns“-Seite. Suche auf Englisch: data centers locations.","site:google.com data centers locations","Achte darauf, was gezählt wird: eigene Rechenzentren, Standorte, angemietete Flächen, Cloud-Regionen?"],
+sol:"Primärquelle: Googles eigene Seite zu Rechenzentren (google.com/about/datacenters/locations) – dort die aufgeführten Standorte zählen; die Zahl liegt deutlich über 19 (Lehrkraft: aktuellen Stand vor der Stunde notieren). Sekundärquellen nennen oft andere Zahlen, weil sie Cloud-Regionen, angemietete Rechenzentren oder angekündigte Standorte mitzählen oder veraltet sind. Lernziel: Zahlen immer mit Datum und Zählweise angeben; Primärquelle vor Sekundärquelle."},
+{l:2,t:"KI gegen Suchmaschine: unsere Schule",s:"Eine KI-Antwort klingt immer sicher. Doch wie gut weiß sie über lokale Themen Bescheid?",a:["Frage ein KI-Tool (oder schau der Lehrkraft am Beamer zu): „Wann wurde das Aventinus-Gymnasium Burghausen gegründet und nach wem ist es benannt?“","Prüfe die Antwort mit der Suchmaschine. Welche Quelle ist hier die beste?","Bewerte die KI-Antwort mit der Ampel und begründe."],
+h:["Wer weiß am besten über die Schule Bescheid? Die Schule selbst.","Suche nach der Schulhomepage und dort nach Geschichte/Chronik; zum Namensgeber hilft Wikipedia.","Namensgeber: Suche „Johannes Aventinus“ – wer war das, wann lebte er?"],
+sol:"Beste Quelle: Schulhomepage (Chronik/Geschichte); Gründungsjahr bitte vorab dort nachsehen und eintragen. Namensgeber: Johannes Aventinus (eigentlich Johann Turmair, 1477–1534, aus Abensberg), Humanist und Geschichtsschreiber, gilt als „Vater der bayerischen Geschichtsschreibung“. Erwartung: Den Namensgeber kennt die KI meist, bei Gründungsjahr und Details zu einer einzelnen Schule erfindet sie leicht plausible, aber falsche Angaben → Ampel gelb bis rot. Lernziel: Bei lokalem Nischenwissen immer die Originalquelle prüfen."},
+{l:2,t:"Datum-Detektiv: Wohin ist der Cache?",s:"In einer alten Anleitung steht, man könne mit cache: eine gespeicherte Kopie jeder Seite aufrufen. Bei dir funktioniert das nicht.",a:["Finde heraus, wann und warum Google die Cache-Funktion abgeschafft hat.","Finde die Aussage möglichst direkt bei Google (Primärquelle).","Nenne eine Alternative und probiere sie an einer Seite aus."],
+h:["Mit after: und before: kannst du den Zeitraum der Meldungen eingrenzen, sobald du das ungefähre Jahr kennst.","Google hat einen offiziellen Sprecher für die Suche, der auf X/Twitter postet („Search Liaison“).","Archiv für alte Webseitenversionen: web.archive.org"],
+sol:"Google hat den Cache Anfang 2024 abgeschafft; Search Liaison bestätigte die Entfernung und begründete sie damit, dass Seiten heute meist zuverlässig erreichbar seien. Die offizielle Dokumentation wurde danach entfernt. Alternative: Wayback Machine des Internet Archive (web.archive.org). Strategie-Diskussion: erst mit einer allgemeinen Suche das Jahr finden, dann mit Zeitfilter und Primärquelle präzisieren."},
+{l:2,t:"Bilder-Forensik",s:"In einer Klassengruppe kursiert ein Foto (stellt die Lehrkraft bereit) mit dem Text: „Unwetter heute in Burghausen!“",a:["Finde heraus, wann und wo das Bild zuerst im Netz auftauchte.","Nutze mindestens zwei verschiedene Werkzeuge und vergleiche.","Formuliere eine kurze, freundliche Antwort für die Klassengruppe."],
+h:["Mit Text kommst du hier nicht weit – suche mit dem Bild selbst.","Google Lens, Bing Visuelle Suche oder TinEye: Bild hochladen, nach Datum sortieren.","Faktencheck-Seiten durchsuchen: z. B. BR24 #Faktenfuchs, dpa-Faktencheck, Correctiv."],
+sol:"Lösungsweg: Rückwärts-Bildersuche mit mindestens zwei Diensten (Google Lens, Bing, TinEye – TinEye kann nach ältestem Fund sortieren); frühesten Fund und ursprünglichen Kontext (Ort, Datum) notieren; Faktencheck-Seiten prüfen. Ergebnis hängt vom bereitgestellten Bild ab. Lernziel: Bilder sind Quellen wie Texte – „T“ in SIFT: zum Ursprung zurückverfolgen."},
+{l:2,t:"Das PDF im Heuhaufen",s:"Die JIM-Studie untersucht jedes Jahr die Mediennutzung Jugendlicher. Zeitungsartikel zitieren sie ständig – du willst aber die Originalstudie.",a:["Finde die JIM-Studie 2026 beim Herausgeber selbst (nicht in einem Zeitungsartikel).","Ermittle: Wie viele Jugendliche wurden befragt, in welchem Alter und in welchem Zeitraum?","Notiere, wie viele Suchanfragen du gebraucht hast."],
+h:["Wer gibt die Studie heraus? Ein Zeitungsartikel nennt meist den Namen.","Der Herausgeber ist der Medienpädagogische Forschungsverbund Südwest – Domain mpfs.de.","JIM-Studie 2026 site:mpfs.de oder JIM 2026 filetype:pdf"],
+sol:"Herausgeber: Medienpädagogischer Forschungsverbund Südwest (mpfs.de). Befragt wurden 1.200 deutschsprachige Jugendliche zwischen 12 und 19 Jahren, im Zeitraum 27. Mai bis 6. Juli 2026. Effiziente Strategie: Herausgeber aus einem Artikel entnehmen, dann site:mpfs.de bzw. filetype:pdf. Zusatzfrage für Schnelle: Welche Aussage zur KI-Nutzung findest du in der Studie?"},
+{l:2,t:"Wer steckt dahinter?",s:"Du suchst „beste Kopfhörer 2026 Testsieger“. Ganz oben erscheinen Seiten, die „Testsieger“ küren.",a:["Wähle drei solcher Seiten aus den Treffern.","Finde für jede heraus: Wer betreibt sie? Wie verdient sie Geld? Wurden die Geräte wirklich getestet?","Ordne jede Seite in das Ampel-Raster ein."],
+h:["Ganz unten auf jeder Seite: Impressum. Und: Steht irgendwo „Provision“, „Affiliate“ oder „Werbelink“?","Seitwärts lesen: Suche nach dem Namen der Seite + „Kritik“ oder „Erfahrungen“.","Echte Tests beschreiben die Methode: Messwerte, Testdauer, Prüfer. „Vergleiche“ fassen oft nur Herstellerangaben zusammen."],
+sol:"Erwartung: Viele „Testsieger“-Seiten sind Vergleichsportale, die Herstellerdaten oder Kundenbewertungen zusammenstellen und über Affiliate-Links (Provision pro Kauf) verdienen; ein eigener Test mit Methode fehlt oft → Ampel gelb/rot. Unabhängige Tests (z. B. Stiftung Warentest, Fachmagazine) legen ihre Methode offen → grün. Diskussion: Warum ranken solche Seiten so weit oben? (SEO, viele Inhalte, Aktualität.)"},
+{l:2,t:"Suchmaschine ist nicht gleich Suchmaschine",s:"Deine Freundin schwört auf Ecosia, dein Bruder auf DuckDuckGo. Liefern die eigentlich andere Ergebnisse als Google?",a:["Stelle dieselbe Anfrage (z. B. Notebook Schule Test) bei Google, Bing, Ecosia, DuckDuckGo und Startpage und vergleiche die Top 5.","Recherchiere, woher die jeweilige Suchmaschine ihre Ergebnisse bezieht.","Erkläre, warum sich Ergebnisse trotz gleicher Quelle unterscheiden können."],
+h:["Der Baukasten oben öffnet deine Anfrage mit einem Klick in allen Suchmaschinen.","Suche z. B.: Startpage Suchergebnisse woher, Ecosia eigener Suchindex.","Unterschiede entstehen auch durch Standort, Personalisierung, Werbung und eigene Filter."],
+sol:"Startpage zeigt Google-Ergebnisse ohne Profilbildung; DuckDuckGo bezieht Ergebnisse überwiegend von Bing (plus eigene Quellen); Ecosia nutzte lange Bing und Google und liefert seit 2026 auch in Deutschland einen Teil der Treffer aus dem eigenen europäischen Index Staan (gemeinsam mit Qwant). Unterschiede trotz gleicher Quelle: Personalisierung bei Google, Anzeigen, Filter, Region. Lernziel: „Alternative“ heißt oft andere Datenschutzregeln, nicht anderer Index."},
+{l:3,t:"Zeitreise zur Buchquelle",s:"Das Buch zitiert in M3 einen Artikel von klicksafe.de, abgerufen am 28.11.2019.",a:["Finde heraus, ob der Artikel „Wie kommt ein Ranking zustande?“ heute noch auf klicksafe.de existiert.","Rufe eine Version der Seite von 2019 auf und vergleiche sie mit heute.","Was hat sich an der Aussage zum Ranking verändert? Begründe, welche Version du zitieren würdest."],
+h:["site:klicksafe.de Ranking – findet die Seite, falls sie noch existiert.","Wenn nicht: Wayback Machine (web.archive.org), Adresse von klicksafe.de eingeben, Kalender 2019 wählen.","Prüfe bei der aktuellen Seite das Datum. Wird KI-Suche schon erwähnt?"],
+sol:"Lösungsweg: site:klicksafe.de mit Stichwörtern aus M3; falls die Seite verschoben oder gelöscht wurde, über die Wayback Machine (web.archive.org) eine Version von Ende 2019 aufrufen. Vergleich: Grundfaktoren gleich, neue Aspekte wie KI-Antworten fehlen in der alten Version. Zitieren würde man die aktuelle Fassung mit Abrufdatum, bei historischen Aussagen die archivierte mit Archivlink. Lernziel: Quellen können verschwinden – Abrufdatum und Archiv sind Teil sauberen Arbeitens."},
+{l:3,t:"Prompt-Duell: KI richtig befragen",s:"Zwei Personen fragen eine KI-Suche nach Kaufempfehlungen – mit sehr unterschiedlicher Qualität.",a:["Frage A (schwach): „Welches Notebook ist am besten?“","Frage B: Formuliere einen präzisen Prompt mit Budget, Zweck, mindestens drei Kriterien, Zeitraum und der Bitte um Quellen mit Datum.","Prüfe bei Frage B drei genannte Quellen: Gibt es sie? Steht dort wirklich, was die KI behauptet? Zähle Treffer und Fehler."],
+h:["Ein guter Prompt nennt: Rolle/Zweck, Rahmen (Budget), Kriterien, gewünschtes Format.","Beispiel: „Ich bin Schüler, Budget 700 €, Schulnutzung… Vergleiche drei Notebooks in einer Tabelle nach … Nutze nur Tests ab 2026 und nenne zu jeder Aussage Quelle und Datum.“","Öffne jeden Link. Suche mit Strg+F auf der Seite nach dem Modellnamen."],
+sol:"Erwartung: Frage A liefert eine allgemeine, oft veraltete Liste ohne Begründung. Frage B liefert eine passendere Antwort – aber typischerweise ist mindestens eine Quelle falsch zugeordnet, veraltet oder sagt etwas anderes als behauptet (vgl. EBU/BBC-Studie: Probleme mit Quellenangaben sind häufig). Lernziel: Prompt-Qualität verbessert die Antwort, ersetzt aber nicht das Nachprüfen. Hinweis: Altersgrenzen und Datenschutz der KI-Tools beachten (LB 3)."},
+{l:3,t:"Widerspruch auflösen: Googles Marktanteil",s:"Eine Seite schreibt, Google habe in Deutschland rund 88 % Marktanteil, eine andere nennt rund 80 %. Beide sind von 2026.",a:["Finde beide (oder ähnlich abweichende) Angaben.","Finde die Primärquelle, aus der solche Zahlen stammen.","Erkläre die Abweichung und formuliere einen korrekten Satz mit Zahl, Quelle, Datum und Messart."],
+h:["Hinter den meisten Marktanteils-Zahlen steckt ein Analysedienst. Lies, welcher in den Artikeln genannt wird.","Statcounter (gs.statcounter.com) – dort lässt sich nach Land, Gerät und Monat filtern.","Vergleiche „alle Geräte“ mit „nur Desktop“ und verschiedene Monate."],
+sol:"Primärquelle meist Statcounter. Im November 2026 lag Google in Deutschland über alle Geräte bei rund 87,85 %, Bing bei rund 6,6 %; auf dem Desktop ist Googles Anteil deutlich niedriger, weil Bing dort (u. a. als Windows-Voreinstellung) stärker ist. Abweichungen entstehen durch Gerät (Desktop/mobil), Monat und Messmethode (Seitenaufrufe vs. Befragung). Korrekter Satz z. B.: „Laut Statcounter hatte Google im November 2026 in Deutschland über alle Geräte einen Marktanteil von rund 88 %.“"},
+{l:3,t:"Profi-Challenge: Kaufberatung in 20 Minuten",s:"Abschluss: Ihr beratet eine Mitschülerin beim Kauf eines Geräts eurer Wahl (Notebook, Tablet oder Smartphone, Budget festlegen).",a:["Recherchiert in 20 Minuten: aktueller Preis und Preisverlauf, zwei unabhängige Tests, eine echte Nutzererfahrung, Dauer der Software-Updates.","Führt ein vollständiges Rechercheprotokoll und bewertet jede Quelle mit der Ampel.","Präsentiert eure Strategie: Welche Werkzeuge (Operatoren, KI, Filter) haben am meisten Zeit gespart?"],
+h:["Arbeitsteilung im Team: eine Person Preise, eine Person Tests, eine Person Updates/Erfahrungen.","Eine KI darf Preise vorschlagen – tragt aber nur Preise ein, die ihr selbst beim Händler gesehen habt (mit Versand und Datum). Preisverlauf zeigen Preisvergleichsportale; Update-Zusagen stehen auf der Herstellerseite (z. B. „Sicherheitsupdates bis …“).","Nutzererfahrungen: Foren oder Bewertungen – aber Achtung vor gekauften Bewertungen. Mehrere vergleichen."],
+sol:"Bewertung nach Rubrik: Vollständigkeit der vier Informationen (je 1 P.), mindestens zwei unabhängige Quellen mit Datum (2 P.), begründete Ampel-Bewertung (2 P.), nachvollziehbare Strategie im Protokoll (2 P.). Gute Strategien: KI für Kriterien, Suchmaschine mit site:/after: für Tests, Herstellerseite für Updates, Preisvergleich für Verlauf. Überleitung: Die gesammelten Daten werden in der nächsten Stunde in eine Entscheidungstabelle (Nutzwertanalyse, Projekt B) übertragen."}];
+
+let st={};try{st=JSON.parse(localStorage.getItem('win9-suche')||'{}')}catch(_){}
+const save=()=>{try{localStorage.setItem('win9-suche',JSON.stringify(st))}catch(_){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stars=n=>'⭐'.repeat(n)+' '+['','Basis','Standard','Experte'][n];
+$('#tasks').innerHTML=T.map((x,i)=>{const d=st[i]||{};return `<article class="task${d.done?' solved':''}" data-l="${x.l}" data-i="${i}">
+<header><div class="no">${i+1}</div><div class="hd"><h3>${x.t}</h3><div class="lvl">${stars(x.l)}</div></div></header>
+<p class="sit">${x.s}</p><ol>${x.a.map(a=>`<li>${a}</li>`).join('')}</ol>
+<div class="proto">
+<label>Meine Suchanfragen (eine pro Zeile)<textarea rows="3" data-k="q">${esc(d.q||'')}</textarea></label>
+<label>Ergebnis<textarea rows="3" data-k="r">${esc(d.r||'')}</textarea></label>
+<label>Beste Quelle + Datum<input data-k="s" value="${esc(d.s||'')}"></label>
+<label>Anzahl Versuche<input data-k="n" type="number" min="0" inputmode="numeric" value="${esc(d.n||'')}"></label>
+</div>
+<div class="acts"><button data-a="hint">Hilfekarte 1 von 3</button><button data-a="done" class="${d.done?'done-on':''}">${d.done?'Erledigt ✓':'Als erledigt markieren'}</button><button data-a="sol" class="teach">Lehrerlösung</button></div>
+<div class="hints"></div><div class="solw"></div></article>`}).join('');
+
+const prog=()=>{const n=T.filter((_,i)=>st[i]?.done).length;$('#pt').textContent=n+' von 12 erledigt';$('#pf').style.width=(n/12*100)+'%'};prog();
+const hc={};
+$('#tasks').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const i=e.target.closest('.task').dataset.i;(st[i]=st[i]||{})[k]=e.target.value;save()});
+$('#tasks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.task'),i=+card.dataset.i,x=T[i];
+ if(b.dataset.a=='hint'){hc[i]=Math.min((hc[i]||0)+1,3);card.querySelector('.hints').innerHTML=x.h.slice(0,hc[i]).map((h,k)=>`<div class="hintbox"><h4>Hilfekarte ${k+1}</h4>${h}</div>`).join('');b.textContent=hc[i]<3?`Hilfekarte ${hc[i]+1} von 3`:'Alle Hilfen offen';b.disabled=hc[i]>=3}
+ if(b.dataset.a=='done'){st[i]=st[i]||{};st[i].done=!st[i].done;save();b.classList.toggle('done-on',st[i].done);b.textContent=st[i].done?'Erledigt ✓':'Als erledigt markieren';card.classList.toggle('solved',st[i].done);prog()}
+ if(b.dataset.a=='sol'){const w=card.querySelector('.solw');w.innerHTML=w.innerHTML?'':`<div class="sol"><h4>Lehrerlösung / Erwartungshorizont</h4>${x.sol}</div>`}
+});
+$$('.toolbar [data-f]').forEach(b=>b.addEventListener('click',()=>{const f=+b.dataset.f;$$('.toolbar [data-f]').forEach(x=>x.setAttribute('aria-pressed',x==b));$$('.task').forEach(t=>t.style.display=(!f||+t.dataset.l==f)?'':'none')}));
+$('#teachBtn').addEventListener('click',e=>{const on=document.body.classList.toggle('showsol');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Lehrkraft: Lösungen ausblenden':'Lehrkraft: Lösungen einblenden';if(!on)$$('.solw').forEach(w=>w.innerHTML='')});
+
+let pr=[];try{pr=JSON.parse(localStorage.getItem('win9-protokoll')||'[]')}catch(_){}
+const psave=()=>{try{localStorage.setItem('win9-protokoll',JSON.stringify(pr))}catch(_){}};
+const ampC={'grün':'amp-g','gelb':'amp-y','rot':'amp-r'};
+const prender=()=>{$('#p-body').innerHTML=pr.length?pr.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.d)}</td><td>${esc(r.w)}</td><td><code>${esc(r.q)}</code></td><td>${esc(r.r)}</td><td>${esc(r.s)}</td><td class="${ampC[r.a]||''}">${r.a in ampC?'● ':''}${esc(r.a)}</td><td>${esc(r.n)}</td><td><button data-del="${i}" aria-label="Zeile ${i+1} löschen">✕</button></td></tr>`).join(''):'<tr><td colspan="9" style="color:var(--mute)">Noch keine Einträge.</td></tr>'};
+const today=()=>{const d=new Date();return d.getDate().toString().padStart(2,'0')+'.'+(d.getMonth()+1).toString().padStart(2,'0')+'.'+d.getFullYear()};
+$('#p-add').addEventListener('click',()=>{const q=$('#p-q').value.trim();if(!q){$('#p-q').focus();return}pr.push({d:today(),w:$('#p-w').value,q,r:$('#p-r').value,s:$('#p-s').value.trim(),a:$('#p-a').value,n:$('#p-n').value.trim()});psave();prender();['#p-q','#p-s','#p-n'].forEach(s=>$(s).value='');$('#p-q').focus()});
+$('#p-body').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){pr.splice(+b.dataset.del,1);psave();prender()}});
+$('#p-clear').addEventListener('click',e=>{if(e.target.dataset.sure){pr=[];psave();prender();e.target.textContent='Protokoll leeren';delete e.target.dataset.sure}else{e.target.dataset.sure=1;e.target.textContent='Wirklich leeren? Nochmal klicken'}});
+$('#p-copy').addEventListener('click',async e=>{const clean=v=>String(v).replace(/[\t\n]/g,' ');const t=[['Nr.','Datum','Werkzeug','Suchanfrage','Ergebnis','Quelle','Ampel','Nächste Idee'],...pr.map((r,i)=>[i+1,r.d,r.w,r.q,r.r,r.s,r.a,r.n])].map(row=>row.map(clean).join('\t')).join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent='Kopiert ✓'}catch(_){e.target.textContent='Kopieren nicht möglich'}setTimeout(()=>e.target.textContent='Für Tabellenkalkulation kopieren',2500)});
+prender();
+const src=[
+["mpfs / news4teachers: JIM-Studie 2026 (Stichprobe, Zeitraum)","https://www.news4teachers.de/2026/11/jim-studie-zum-lernen-und-zur-mediennutzung-jugendlicher-drei-hoch-problematische-befunde-und-ein-hoffnungsschimmer/"],
+["skill-sprinters: JIM 2026 – 76 % Informationssuche, ein Viertel nur KI-Antwort","https://skill-sprinters.de/blog/news/jim-studie-2026-jugendliche-ki-nutzung-informationssuche-ki-antwort/"],
+["EBU: News Integrity in AI Assistants (Okt. 2025)","https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste"],
+["Pew Research Center: Google users are less likely to click on links when an AI summary appears (Juli 2025)","https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/"],
+["Google Blog: Der KI-Modus startet in DACH (08.10.2025)","https://blog.google/intl/de-de/produkte/suchen-entdecken/ki-modus-startet-in-dach/"],
+["searchlab.nl: Suchmaschinen-Marktanteile Deutschland, nach Statcounter Nov. 2026","https://searchlab.nl/de/statistiken/suchmaschinen-marktanteil-statistiken-2026"],
+["drweb.de: Suchmaschinen-Vergleich 2026 (wer liefert welchen Index)","https://www.drweb.de/suchmaschinen-vergleich/"],
+["Ecosia-Blog: EUSP-Suchergebnisse jetzt in Deutschland","https://blog.ecosia.org/eusp-germany-rollout/"],
+["heise: Microsoft schaltet Bing-Such-API ab","https://heise.de/-10385361"],
+["Search Engine Land: DMOZ has officially closed (2017)","https://searchengineland.com/dmoz-has-officially-closed-271530"],
+["Search Engine Journal: Google Removes Cache: Search Operator","https://www.searchenginejournal.com/google-removes-cache-search-operator/484435/"],
+["seomator: Google-Suchoperatoren getestet (Stand Juli 2026)","https://seomator.com/de/blog/google-search-operators-cheat-sheet-tabelle"],
+["netzpolitik.org: Googles „Übersicht mit KI“ abstellen (Web-Filter)","https://netzpolitik.org/?p=493315"],
+["Google Search Central: Hilfreiche, vertrauenswürdige Inhalte erstellen (E-E-A-T)","https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=de"],
+["YouGov: KI-Assistenten zur Informationssuche in Deutschland 2026","https://yougov.com/de-de/artikel/55144"]];
+$('#src').innerHTML=src.map(s=>`<li>${s[0]} – <a href="${s[1]}" target="_blank" rel="noopener">${s[1]}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
