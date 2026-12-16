@@ -388,8 +388,32 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:t
 </tbody></table></div>
 <p style="font-size:13px;color:var(--mute)">Beispielprotokoll, Ergebnisse nachgestellt.</p>
 <p><b>Was das Protokoll verrät:</b> Der Durchbruch kam in Versuch 3 durch <code>site:</code>. Beim nächsten Mal startest du gleich so – das ist der Lerneffekt.</p>
-<h3 style="margin-top:32px">Probier es aus: dein Protokoll-Werkzeug</h3>
-<div class="card">
+<h3 style="margin-top:32px">Probier es aus: Suche wie ein Forscher</h3>
+<div class="two">
+<div class="card" style="border-color:var(--sky)"><h3>Darum geht es</h3>
+<p style="margin:0 0 8px">Gute Rechercheure finden selten beim ersten Versuch das Richtige. Sie <b>verbessern ihre Suche Schritt für Schritt</b> – und schreiben auf, was sie geändert haben. Du lernst dabei:</p>
+<ul style="margin:0"><li>deine Suche <b>nachvollziehbar</b> festzuhalten, damit du Quellen wiederfindest und korrekt angeben kannst,</li>
+<li>herauszufinden, <b>welche Änderung</b> (Operator, Filter, Fachbegriff, Werkzeug) dich weitergebracht hat,</li>
+<li>Informationen <b>als Tabelle</b> zu erfassen und in die Tabellenkalkulation zu übernehmen.</li></ul></div>
+<div class="card" style="border-color:var(--pink)"><h3>Dein Auftrag (ca. 15 Minuten)</h3>
+<ol style="padding-left:20px;margin:0">
+<li>Wähle unten eine <b>Recherchefrage</b> (oder schreib eine eigene).</li>
+<li>Suche zuerst so, wie du es spontan tun würdest, und trage den Versuch als Zeile 1 ein.</li>
+<li>Mach mindestens <b>drei weitere Versuche</b>. Ändere dabei jedes Mal <b>nur eine Sache</b> – wie bei einem Experiment – und notiere sie in „Nächste Idee“.</li>
+<li>Sobald du eine grüne Quelle hast: „Für Tabellenkalkulation kopieren“ und in Excel oder Calc einfügen.</li>
+<li>Beantworte die drei Auswertungsfragen unter dem Werkzeug.</li></ol></div>
+</div>
+<div class="card" style="margin-top:16px">
+<label style="display:block;font-size:14px;color:var(--mute)">Meine Recherchefrage
+<select id="p-f" style="width:100%;margin-top:3px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#071b31;color:var(--ink)">
+<option>Wie viele Jahre bekommt ein aktuelles Smartphone deiner Wahl Sicherheitsupdates?</option>
+<option>Wie hoch ist die Akkulaufzeit eines Notebooks bis 700 € laut einem unabhängigen Test von 2026?</option>
+<option>Wie viele Jugendliche wurden für die JIM-Studie 2026 befragt?</option>
+<option>Wie viele Einwohner hat Burghausen laut amtlicher Statistik?</option>
+<option value="_">Eigene Frage …</option>
+</select></label>
+<input id="p-fe" placeholder="Deine eigene Recherchefrage" style="display:none;width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#071b31;color:var(--ink)">
+<p style="font-size:15px;color:var(--mute);margin:10px 0 14px">Tipp: Schau dir zuerst das Beispielprotokoll oben an – so etwa soll deins am Ende aussehen.</p>
 <div class="pgrid">
 <label>Werkzeug<select id="p-w"><option>Google</option><option>Google (Web-Filter)</option><option>Bing</option><option>Ecosia</option><option>DuckDuckGo</option><option>KI-Chat</option><option>Preisvergleich</option><option>Andere</option></select></label>
 <label style="grid-column:span 2">Suchanfrage<input id="p-q" placeholder="genau so, wie getippt"></label>
@@ -729,12 +753,16 @@ $('#teachBtn').addEventListener('click',e=>{const on=document.body.classList.tog
 let pr=[];try{pr=JSON.parse(localStorage.getItem('win9-protokoll')||'[]')}catch(_){}
 const psave=()=>{try{localStorage.setItem('win9-protokoll',JSON.stringify(pr))}catch(_){}};
 const ampC={'grün':'amp-g','gelb':'amp-y','rot':'amp-r'};
+try{const f=localStorage.getItem('win9-frage');if(f){const o=[...$('#p-f').options].find(o=>o.text===f);if(o)$('#p-f').value=o.value;else{$('#p-f').value='_';$('#p-fe').value=f;$('#p-fe').style.display='block'}}}catch(_){}
+const frage=()=>$('#p-f').value==='_'?$('#p-fe').value.trim():$('#p-f').value;
+$('#p-f').addEventListener('change',()=>{$('#p-fe').style.display=$('#p-f').value==='_'?'block':'none';try{localStorage.setItem('win9-frage',frage())}catch(_){}});
+$('#p-fe').addEventListener('input',()=>{try{localStorage.setItem('win9-frage',frage())}catch(_){}});
 const prender=()=>{$('#p-body').innerHTML=pr.length?pr.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.d)}</td><td>${esc(r.w)}</td><td><code>${esc(r.q)}</code></td><td>${esc(r.r)}</td><td>${esc(r.s)}</td><td class="${ampC[r.a]||''}">${r.a in ampC?'● ':''}${esc(r.a)}</td><td>${esc(r.n)}</td><td><button data-del="${i}" aria-label="Zeile ${i+1} löschen">✕</button></td></tr>`).join(''):'<tr><td colspan="9" style="color:var(--mute)">Noch keine Einträge.</td></tr>'};
 const today=()=>{const d=new Date();return d.getDate().toString().padStart(2,'0')+'.'+(d.getMonth()+1).toString().padStart(2,'0')+'.'+d.getFullYear()};
 $('#p-add').addEventListener('click',()=>{const q=$('#p-q').value.trim();if(!q){$('#p-q').focus();return}pr.push({d:today(),w:$('#p-w').value,q,r:$('#p-r').value,s:$('#p-s').value.trim(),a:$('#p-a').value,n:$('#p-n').value.trim()});psave();prender();['#p-q','#p-s','#p-n'].forEach(s=>$(s).value='');$('#p-q').focus()});
 $('#p-body').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){pr.splice(+b.dataset.del,1);psave();prender()}});
 $('#p-clear').addEventListener('click',e=>{if(e.target.dataset.sure){pr=[];psave();prender();e.target.textContent='Protokoll leeren';delete e.target.dataset.sure}else{e.target.dataset.sure=1;e.target.textContent='Wirklich leeren? Nochmal klicken'}});
-$('#p-copy').addEventListener('click',async e=>{const clean=v=>String(v).replace(/[\t\n]/g,' ');const t=[['Nr.','Datum','Werkzeug','Suchanfrage','Ergebnis','Quelle','Ampel','Nächste Idee'],...pr.map((r,i)=>[i+1,r.d,r.w,r.q,r.r,r.s,r.a,r.n])].map(row=>row.map(clean).join('\t')).join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent='Kopiert ✓'}catch(_){e.target.textContent='Kopieren nicht möglich'}setTimeout(()=>e.target.textContent='Für Tabellenkalkulation kopieren',2500)});
+$('#p-copy').addEventListener('click',async e=>{const clean=v=>String(v).replace(/[\t\n]/g,' ');const t=[['Recherchefrage:',frage()],[],['Nr.','Datum','Werkzeug','Suchanfrage','Ergebnis','Quelle','Ampel','Nächste Idee'],...pr.map((r,i)=>[i+1,r.d,r.w,r.q,r.r,r.s,r.a,r.n])].map(row=>row.map(clean).join('\t')).join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent='Kopiert ✓'}catch(_){e.target.textContent='Kopieren nicht möglich'}setTimeout(()=>e.target.textContent='Für Tabellenkalkulation kopieren',2500)});
 prender();
 const src=[
 ["mpfs / news4teachers: JIM-Studie 2026 (Stichprobe, Zeitraum)","https://www.news4teachers.de/2026/11/jim-studie-zum-lernen-und-zur-mediennutzung-jugendlicher-drei-hoch-problematische-befunde-und-ein-hoffnungsschimmer/"],
